@@ -1,0 +1,67 @@
+import { setRequestLocale } from "next-intl/server";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { WhoWeAreSection } from "@/components/sections/WhoWeAreSection";
+import { WhatWeDoSection } from "@/components/sections/WhatWeDoSection";
+import { SelectedWorkSection } from "@/components/sections/SelectedWorkSection";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { FaqSection } from "@/components/sections/FaqSection";
+import {
+  getCompanyStats,
+  getFaqs,
+  getHeroConfig,
+  getHomepageOrder,
+  getProjects,
+  getServices,
+  getSiteSettings,
+  getWhoWeAreConfig,
+} from "@/lib/data/cms";
+
+export const revalidate = 60;
+
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  const [
+    sectionOrder,
+    hero,
+    whoWeAre,
+    stats,
+    services,
+    projects,
+    settings,
+    faqs,
+  ] = await Promise.all([
+    getHomepageOrder(),
+    getHeroConfig(),
+    getWhoWeAreConfig(),
+    getCompanyStats(),
+    getServices(),
+    getProjects(),
+    getSiteSettings(),
+    getFaqs(),
+  ]);
+
+  const sectionMap = {
+    hero: <HeroSection key="hero" config={hero} />,
+    whoWeAre: <WhoWeAreSection key="whoWeAre" config={whoWeAre} stats={stats} />,
+    services: <WhatWeDoSection key="services" services={services} />,
+    projects: <SelectedWorkSection key="projects" projects={projects} />,
+    contact: (
+      <ContactSection key="contact" settings={settings} services={services} />
+    ),
+    faq: <FaqSection key="faq" faqs={faqs.slice(0, 6)} />,
+  };
+
+  return (
+    <>
+      {sectionOrder
+        .filter((s) => s.enabled)
+        .map((s) => sectionMap[s.id])}
+    </>
+  );
+}

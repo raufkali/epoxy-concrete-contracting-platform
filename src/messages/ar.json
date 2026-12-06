@@ -1,0 +1,130 @@
+{
+  "nav": {
+    "inquire": "ابدأ مشروعك",
+    "menu": "القائمة",
+    "close": "إغلاق",
+    "language": "English",
+    "themeLight": "نهاري",
+    "themeDark": "ليلي"
+  },
+  "hero": {
+    "scroll": "مرّر للاستكشاف"
+  },
+  "whoWeAre": {
+    "sectionNumber": "02",
+    "label": "من نحن"
+  },
+  "services": {
+    "sectionNumber": "03",
+    "label": "ماذا نقدم",
+    "heading": "أنظمة أسطح دقيقة.",
+    "subheading": "راتنجات إيبوكسي متطورة وخرسانة مصقولة ميكانيكياً لمسطحات معمارية خالدة.",
+    "viewAll": "جميع الخدمات",
+    "exploreService": "استكشف النظام",
+    "overview": "نظرة عامة",
+    "benefits": "المزايا الرئيسية",
+    "applications": "التطبيقات المعمارية",
+    "finishes": "التشطيبات المتاحة",
+    "materials": "المواد والهندسة",
+    "process": "مراحل التنفيذ",
+    "maintenance": "العناية والصيانة",
+    "relatedProjects": "مشاريع ذات صلة",
+    "relatedFaqs": "أسئلة تقنية",
+    "requestQuote": "اطلب عرض سعر فني"
+  },
+  "projects": {
+    "sectionNumber": "04",
+    "label": "أعمال مختارة",
+    "heading": "مشاريع منتقاة.",
+    "subheading": "أرضيات متصلة وأسطح معمارية منفذة في الفلل الخاصة والمعارض الفنية والمعالم التجارية.",
+    "viewAll": "عرض جميع المشاريع",
+    "allCategories": "الكل",
+    "location": "الموقع",
+    "category": "التصنيف",
+    "completed": "سنة الإنجاز",
+    "area": "المساحة المنفذة",
+    "servicesProvided": "الأنظمة المطبقة",
+    "challenge": "التحدي المعماري",
+    "solution": "الحل الهندسي",
+    "results": "النتيجة النهائية",
+    "beforeAfter": "التحول — قبل وبعد",
+    "before": "قبل",
+    "after": "بعد",
+    "relatedProjects": "مشاريع أخرى",
+    "inquireProject": "ناقش مشروعاً مماثلاً"
+  },
+  "contact": {
+    "sectionNumber": "05",
+    "label": "تواصل معنا",
+    "heading": "لنبنِ معاً مساحة استثنائية.",
+    "subheading": "شاركنا المخططات المعمارية والمساحة التقديرية والجدول الزمني للحصول على مواصفات فنية مخصصة.",
+    "phone": "الهاتف المباشر",
+    "email": "البريد الإلكتروني",
+    "office": "عنوان الاستوديو",
+    "whatsapp": "استشارة عبر واتساب",
+    "hours": "ساعات العمل",
+    "form": {
+      "fullName": "الاسم الكامل",
+      "fullNamePlaceholder": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "name@company.com",
+      "phone": "رقم الهاتف / واتساب",
+      "phonePlaceholder": "+971 50 000 0000",
+      "service": "النظام المطلوب",
+      "servicePlaceholder": "اختر نظام السطح",
+      "location": "موقع المشروع",
+      "locationPlaceholder": "المدينة أو المنطقة",
+      "estimatedSize": "المساحة التقديرية (م²)",
+      "estimatedSizePlaceholder": "مثال: ٤٥٠ م²",
+      "description": "ملخص المشروع",
+      "descriptionPlaceholder": "صف حالة البلاطة الحالية، التشطيب المطلوب، والجدول الزمني...",
+      "submit": "إرسال الطلب",
+      "submitting": "جاري الإرسال...",
+      "successTitle": "تم استلام طلبك",
+      "successMessage": "شكراً لتواصلك. سيراجع فريقنا الهندسي تفاصيل مشروعك ويرد عليك خلال يوم عمل واحد.",
+      "errorMessage": "تعذّر إرسال الطلب حالياً. يرجى المحاولة مجدداً أو التواصل عبر واتساب."
+    }
+  },
+  "faq": {
+    "sectionNumber": "06",
+    "label": "الأسئلة الشائعة",
+    "heading": "وضوحٌ تقني.",
+    "subheading": "إجابات دقيقة حول المتانة، والتحضير الميكانيكي، والمدد الزمنية، والصيانة.",
+    "viewAll": "عرض قاعدة المعرفة الكاملة",
+    "searchPlaceholder": "ابحث في الأسئلة والمواصفات...",
+    "allCategories": "جميع المواضيع",
+    "categories": {
+      "durability": "المتانة والضمان",
+      "installation": "التنفيذ والتحضير",
+      "maintenance": "الصيانة",
+      "pricing": "الأسعار والمعاينة",
+      "general": "الأنظمة والتشطيبات"
+    }
+  },
+  "about": {
+    "label": "الاستوديو",
+    "history": "النشأة",
+    "mission": "الرسالة",
+    "vision": "الرؤية",
+    "philosophy": "الفلسفة",
+    "values": "المبادئ الأساسية",
+    "process": "منهجية العمل",
+    "ctaHeading": "اختر مونوليث لمشروعك القادم."
+  },
+  "footer": {
+    "navigation": "التنقل",
+    "services": "الأنظمة",
+    "connect": "الاستوديو",
+    "privacy": "سياسة الخصوصية",
+    "terms": "الشروط والأحكام",
+    "backToTop": "العودة للأعلى"
+  },
+  "legal": {
+    "privacyTitle": "سياسة الخصوصية",
+    "termsTitle": "الشروط والأحكام",
+    "notFoundCode": "404",
+    "notFoundTitle": "الصفحة غير موجودة",
+    "notFoundText": "المساحة أو الصفحة التي تبحث عنها غير متوفرة أو تم نقلها.",
+    "backHome": "العودة إلى الرئيسية"
+  }
+}

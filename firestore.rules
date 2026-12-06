@@ -1,0 +1,91 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/administrators/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/administrators/$(request.auth.uid)).data.active == true;
+    }
+
+    // Public read for global site configuration, pages, sections, navigation
+    match /siteSettings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /pages/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /sections/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /navigation/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /projectCategories/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Published-only public reads for services, projects, statistics, testimonials, FAQs
+    match /services/{docId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /projects/{docId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /statistics/{docId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /testimonials/{docId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /faqs/{docId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Public can submit contact inquiries; only admins can read/update/delete
+    match /contactInquiries/{docId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Admin-only collections
+    match /media/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /seo/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /administrators/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    match /auditLogs/{docId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

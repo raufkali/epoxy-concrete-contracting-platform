@@ -1,0 +1,94 @@
+"use client";
+
+import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { AnimatePresence, motion } from "framer-motion";
+import { Plus, Minus } from "lucide-react";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ArchitecturalButton } from "@/components/ui/Button";
+import type { FaqItem, Locale } from "@/lib/data/types";
+
+export function FaqSection({
+  faqs,
+  showViewAll = true,
+}: {
+  faqs: FaqItem[];
+  showViewAll?: boolean;
+}) {
+  const locale = useLocale() as Locale;
+  const t = useTranslations("faq");
+  const [openId, setOpenId] = useState<string | null>(faqs[0]?.id ?? null);
+
+  return (
+    <section className="relative bg-[var(--bg-primary)] py-section-lg">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-8">
+            <SectionHeading
+              number={t("sectionNumber")}
+              label={t("label")}
+              title={t("heading")}
+              subtitle={t("subheading")}
+            />
+            {showViewAll && (
+              <ArchitecturalButton href="/faq" variant="outline">
+                {t("viewAll")}
+              </ArchitecturalButton>
+            )}
+          </div>
+
+          <div className="lg:col-span-7 border-t border-[var(--border-subtle)]">
+            {faqs.map((faq, idx) => {
+              const isOpen = openId === faq.id;
+              return (
+                <div
+                  key={faq.id}
+                  className="border-b border-[var(--border-subtle)]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenId(isOpen ? null : faq.id)}
+                    aria-expanded={isOpen}
+                    className="w-full py-6 flex items-start justify-between gap-6 text-start group"
+                  >
+                    <div className="flex items-baseline gap-5">
+                      <span className="font-tech text-xs text-[#B99A55] shrink-0">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-editorial text-xl sm:text-2xl text-[var(--text-primary)] group-hover:text-[#B99A55] transition-colors">
+                        {faq.question[locale]}
+                      </span>
+                    </div>
+                    <span className="mt-1 shrink-0 text-[#B99A55]">
+                      {isOpen ? (
+                        <Minus className="h-4 w-4" />
+                      ) : (
+                        <Plus className="h-4 w-4" />
+                      )}
+                    </span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <p className="pb-6 ps-9 sm:ps-10 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)] max-w-2xl">
+                          {faq.answer[locale]}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

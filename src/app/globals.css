@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-cormorant: "Cormorant Garamond", Georgia, serif;
+    --font-manrope: "Manrope", system-ui, sans-serif;
+    --font-space-grotesk: "Space Grotesk", monospace;
+    --font-noto-kufi: "Noto Kufi Arabic", system-ui, sans-serif;
+    --font-ibm-plex-arabic: "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f6f1;
+    --bg-warm: #edeae4;
+    --bg-contrast: #141414;
+    --text-primary: #141414;
+    --text-secondary: #4a4843;
+    --text-muted: #777570;
+    --text-on-contrast: #f8f6f1;
+    --gold: #b99a55;
+    --gold-deep: #96763d;
+    --gold-soft: #d8c49a;
+    --border-subtle: rgba(20, 20, 20, 0.1);
+    --border-gold: rgba(185, 154, 85, 0.35);
+    --stroke-outlined: rgba(20, 20, 20, 0.08);
+  }
+
+  .dark {
+    --bg-primary: #141414;
+    --bg-secondary: #1c1c1c;
+    --bg-warm: #181818;
+    --bg-contrast: #0d0d0d;
+    --text-primary: #f8f6f1;
+    --text-secondary: #c9c5bc;
+    --text-muted: #8e8b84;
+    --text-on-contrast: #f8f6f1;
+    --gold: #b99a55;
+    --gold-deep: #96763d;
+    --gold-soft: #d8c49a;
+    --border-subtle: rgba(248, 246, 241, 0.1);
+    --border-gold: rgba(185, 154, 85, 0.4);
+    --stroke-outlined: rgba(248, 246, 241, 0.07);
+  }
+
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Language-specific typography pairing */
+  html[lang="en"] body {
+    font-family: var(--font-manrope), system-ui, sans-serif;
+  }
+
+  html[lang="en"] .font-editorial {
+    font-family: var(--font-cormorant), Georgia, serif;
+  }
+
+  html[lang="en"] .font-tech {
+    font-family: var(--font-space-grotesk), monospace;
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-ibm-plex-arabic), system-ui, sans-serif;
+  }
+
+  html[lang="ar"] .font-editorial {
+    font-family: var(--font-noto-kufi), system-ui, sans-serif;
+  }
+
+  html[lang="ar"] .font-tech {
+    font-family: var(--font-ibm-plex-arabic), system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: rgba(185, 154, 85, 0.3);
+    color: var(--text-primary);
+  }
+}
+
+/* Subtle mineral concrete texture */
+.concrete-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Oversized outlined background typography */
+.text-outlined {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--stroke-outlined);
+  user-select: none;
+  pointer-events: none;
+}
+
+.text-outlined-gold {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(185, 154, 85, 0.28);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Architectural section separators and cutouts */
+.clip-diagonal-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%);
+}
+
+.clip-diagonal-top {
+  clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%);
+}
+
+.clip-architectural-cut {
+  clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%);
+}
+
+[dir="rtl"] .clip-architectural-cut {
+  clip-path: polygon(36px 0, 100% 0, 100% 100%, 0 100%, 0 36px);
+}
+
+/* Fluid editorial typography */
+.display-hero {
+  font-size: clamp(2.75rem, 6.2vw, 6.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+}
+
+html[lang="ar"] .display-hero {
+  font-size: clamp(2.35rem, 5.2vw, 5.25rem);
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+.display-section {
+  font-size: clamp(2.15rem, 4.4vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+html[lang="ar"] .display-section {
+  font-size: clamp(1.9rem, 3.8vw, 3.5rem);
+  line-height: 1.24;
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

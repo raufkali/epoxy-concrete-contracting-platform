@@ -1,0 +1,130 @@
+{
+  "nav": {
+    "inquire": "Start a Project",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "العربية",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  },
+  "hero": {
+    "scroll": "Scroll to explore"
+  },
+  "whoWeAre": {
+    "sectionNumber": "02",
+    "label": "Who We Are"
+  },
+  "services": {
+    "sectionNumber": "03",
+    "label": "What We Do",
+    "heading": "Precision Surface Systems.",
+    "subheading": "Engineered epoxy resins and mechanically honed concrete for enduring architectural planes.",
+    "viewAll": "All Services",
+    "exploreService": "Explore System",
+    "overview": "Overview",
+    "benefits": "Key Advantages",
+    "applications": "Architectural Applications",
+    "finishes": "Available Finishes",
+    "materials": "Materials & Engineering",
+    "process": "Installation Protocol",
+    "maintenance": "Care & Maintenance",
+    "relatedProjects": "Related Commissions",
+    "relatedFaqs": "Technical Questions",
+    "requestQuote": "Request a Technical Quotation"
+  },
+  "projects": {
+    "sectionNumber": "04",
+    "label": "Selected Work",
+    "heading": "Curated Commissions.",
+    "subheading": "Monolithic floors and architectural surfaces crafted across residences, galleries, and commercial landmarks.",
+    "viewAll": "View All Projects",
+    "allCategories": "All",
+    "location": "Location",
+    "category": "Category",
+    "completed": "Completed",
+    "area": "Area Covered",
+    "servicesProvided": "Systems Installed",
+    "challenge": "Architectural Challenge",
+    "solution": "Engineered Solution",
+    "results": "Final Outcome",
+    "beforeAfter": "Transformation — Before & After",
+    "before": "Before",
+    "after": "After",
+    "relatedProjects": "Further Commissions",
+    "inquireProject": "Discuss a Similar Project"
+  },
+  "contact": {
+    "sectionNumber": "05",
+    "label": "Contact Us",
+    "heading": "Let's Build Something Exceptional.",
+    "subheading": "Share your architectural drawings, square meterage, and timeline for a tailored surface specification.",
+    "phone": "Direct Line",
+    "email": "Studio Email",
+    "office": "Studio Address",
+    "whatsapp": "WhatsApp Consultation",
+    "hours": "Studio Hours",
+    "form": {
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "Your name",
+      "email": "Email Address",
+      "emailPlaceholder": "name@company.com",
+      "phone": "Phone / WhatsApp",
+      "phonePlaceholder": "+971 50 000 0000",
+      "service": "Required System",
+      "servicePlaceholder": "Select a surface system",
+      "location": "Project Location",
+      "locationPlaceholder": "City or district",
+      "estimatedSize": "Estimated Area (SQM)",
+      "estimatedSizePlaceholder": "e.g. 450 SQM",
+      "description": "Project Brief",
+      "descriptionPlaceholder": "Describe substrate condition, desired finish, and target schedule...",
+      "submit": "Submit Inquiry",
+      "submitting": "Sending Specification...",
+      "successTitle": "Inquiry Received",
+      "successMessage": "Thank you. Our surface engineering team will review your brief and respond within one business day.",
+      "errorMessage": "Unable to submit your inquiry right now. Please try again or reach us via WhatsApp."
+    }
+  },
+  "faq": {
+    "sectionNumber": "06",
+    "label": "Frequently Asked Questions",
+    "heading": "Technical Clarity.",
+    "subheading": "Essential specifications on durability, preparation, timelines, and long-term care.",
+    "viewAll": "View Full Knowledge Base",
+    "searchPlaceholder": "Search specifications or questions...",
+    "allCategories": "All Topics",
+    "categories": {
+      "durability": "Durability & Warranty",
+      "installation": "Installation & Prep",
+      "maintenance": "Maintenance",
+      "pricing": "Quotations",
+      "general": "Systems & Finishes"
+    }
+  },
+  "about": {
+    "label": "The Studio",
+    "history": "Heritage",
+    "mission": "Mission",
+    "vision": "Vision",
+    "philosophy": "Philosophy",
+    "values": "Core Principles",
+    "process": "Studio Methodology",
+    "ctaHeading": "Specify Monolith for Your Next Space."
+  },
+  "footer": {
+    "navigation": "Navigation",
+    "services": "Systems",
+    "connect": "Studio",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "backToTop": "Back to Top"
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms & Conditions",
+    "notFoundCode": "404",
+    "notFoundTitle": "Space Not Found",
+    "notFoundText": "The architectural page you requested does not exist or has been relocated.",
+    "backHome": "Return to Studio"
+  }
+}
