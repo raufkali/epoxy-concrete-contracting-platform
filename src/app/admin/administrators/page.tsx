@@ -72,7 +72,7 @@ export default function AdminAdministratorsPage() {
             admins.map((a) => (
               <div
                 key={a.uid}
-                className="px-6 py-4 flex items-center justify-between"
+                className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div>
                   <p className="text-sm font-medium text-slate-900">
@@ -112,7 +112,7 @@ export default function AdminAdministratorsPage() {
             logs.map((log) => (
               <div
                 key={log.id}
-                className="px-6 py-3 flex items-center justify-between text-xs"
+                className="px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
               >
                 <div>
                   <span className="font-semibold text-slate-800">

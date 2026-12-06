@@ -27,9 +27,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             Verifying administrator session...
           </div>
         ) : !user ? null : (
-          <div className="flex min-h-screen">
+          <div className="flex flex-col lg:flex-row min-h-screen">
             <AdminSidebar userEmail={user.email} onLogout={logout} />
-            <main className="flex-1 p-6 sm:p-8 lg:p-10 overflow-x-hidden">
+            <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-10 overflow-x-hidden">
               {children}
             </main>
           </div>

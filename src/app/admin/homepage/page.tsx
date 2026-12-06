@@ -89,7 +89,7 @@ export default function AdminHomepagePage() {
 
   return (
     <div className="space-y-8 max-w-5xl">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900">
             Homepage Management
@@ -160,7 +160,7 @@ export default function AdminHomepagePage() {
 
       {/* Hero Section Editor */}
       <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <h2 className="text-base font-semibold text-slate-900">
             01 — Cinematic Hero
           </h2>
@@ -253,7 +253,7 @@ export default function AdminHomepagePage() {
 
       {/* Who We Are Editor */}
       <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <h2 className="text-base font-semibold text-slate-900">
             02 — Who We Are
           </h2>

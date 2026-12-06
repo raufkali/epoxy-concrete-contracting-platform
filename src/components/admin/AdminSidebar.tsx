@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -18,6 +19,8 @@ import {
   ShieldCheck,
   LogOut,
   ExternalLink,
+  Menu,
+  X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -45,19 +48,24 @@ export function AdminSidebar({
   onLogout: () => void;
 }) {
   const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  return (
-    <aside className="w-64 shrink-0 bg-slate-950 text-slate-200 border-r border-slate-800 flex flex-col min-h-screen">
-      <div className="p-5 border-b border-slate-800">
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-semibold block">
-              CMS Studio
-            </span>
-            <span className="text-sm font-semibold text-white">
-              Monolith Surfaces
-            </span>
-          </div>
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  const sidebarContent = (
+    <div className="flex flex-col h-full bg-slate-950 text-slate-200">
+      <div className="p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-semibold block">
+            CMS Studio
+          </span>
+          <span className="text-sm font-semibold text-white">
+            Monolith Surfaces
+          </span>
+        </div>
+        <div className="flex items-center gap-1">
           <Link
             href="/en"
             target="_blank"
@@ -66,6 +74,14 @@ export function AdminSidebar({
           >
             <ExternalLink className="h-4 w-4" />
           </Link>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Close navigation"
+            className="lg:hidden p-1.5 rounded-md hover:bg-slate-800 text-slate-400 hover:text-white"
+          >
+            <X className="h-4 w-4" />
+          </button>
         </div>
       </div>
 
@@ -78,7 +94,7 @@ export function AdminSidebar({
               key={item.href}
               href={item.href}
               className={cn(
-                "flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium transition-colors",
+                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-colors",
                 active
                   ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
                   : "text-slate-400 hover:bg-slate-900 hover:text-slate-100"
@@ -106,6 +122,58 @@ export function AdminSidebar({
           <span>Sign Out</span>
         </button>
       </div>
-    </aside>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Mobile Top Header Bar */}
+      <div className="lg:hidden sticky top-0 z-30 bg-slate-950 text-white border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open admin menu"
+            className="p-2 -ms-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:text-amber-400"
+          >
+            <Menu className="h-4 w-4" />
+          </button>
+          <div>
+            <span className="text-[9px] uppercase tracking-[0.2em] text-amber-400 font-semibold block leading-none">
+              CMS Studio
+            </span>
+            <span className="text-sm font-semibold text-white">
+              Monolith Surfaces
+            </span>
+          </div>
+        </div>
+        <Link
+          href="/en"
+          target="_blank"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1.5 text-[11px] text-slate-300 hover:text-white"
+        >
+          <span>Site</span>
+          <ExternalLink className="h-3 w-3" />
+        </Link>
+      </div>
+
+      {/* Desktop Fixed Sidebar */}
+      <aside className="hidden lg:block w-64 shrink-0 border-r border-slate-800 min-h-screen sticky top-0 h-screen">
+        {sidebarContent}
+      </aside>
+
+      {/* Mobile Slide-Over Drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden fixed inset-0 z-50 flex">
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+            onClick={() => setMobileOpen(false)}
+          />
+          <aside className="relative z-10 w-72 max-w-[85vw] h-full border-r border-slate-800 shadow-2xl">
+            {sidebarContent}
+          </aside>
+        </div>
+      )}
+    </>
   );
 }
