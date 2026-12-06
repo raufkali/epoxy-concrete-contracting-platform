@@ -67,7 +67,7 @@ export function AdminSidebar({
         </div>
         <div className="flex items-center gap-1">
           <Link
-            href="/en"
+            href="/ar"
             target="_blank"
             title="View Live Site"
             className="p-1.5 rounded-md hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
@@ -148,7 +148,7 @@ export function AdminSidebar({
           </div>
         </div>
         <Link
-          href="/en"
+          href="/ar"
           target="_blank"
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1.5 text-[11px] text-slate-300 hover:text-white"
         >
