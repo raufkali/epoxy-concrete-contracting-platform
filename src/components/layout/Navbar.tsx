@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { AnimatePresence, motion } from "framer-motion";
@@ -55,24 +56,39 @@ export function Navbar({ items, settings }: NavbarProps) {
     <>
       <header
         className={cn(
-          "fixed top-0 inset-x-0 z-50 transition-all duration-500 ease-architectural backdrop-blur-md border-b",
+          "fixed top-0 inset-x-0 z-50 transition-all duration-500 ease-architectural backdrop-blur-md border-b overflow-x-hidden",
           isOverHero
-            ? "bg-[#141414]/65 text-[#F8F6F1] border-[#B99A55]/30 py-5"
-            : "bg-[#141414]/95 dark:bg-[#0B0B0B]/95 text-[#F8F6F1] border-[#B99A55]/45 shadow-[0_8px_30px_rgba(0,0,0,0.18)] py-3.5"
+            ? "bg-[#141414]/70 text-[#F8F6F1] border-[#B99A55]/30"
+            : "bg-[#141414]/95 dark:bg-[#0B0B0B]/95 text-[#F8F6F1] border-[#B99A55]/45 shadow-[0_8px_30px_rgba(0,0,0,0.18)]"
         )}
       >
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-16 flex items-center justify-between gap-4">
-          {/* Brand Wordmark */}
+        {/* Desktop Single-Row Navbar */}
+        <div
+          className={cn(
+            "hidden lg:flex mx-auto max-w-[1440px] px-10 xl:px-16 items-center justify-between gap-4 transition-all duration-500",
+            isOverHero ? "py-4" : "py-3"
+          )}
+        >
+          {/* Brand Logo + Wordmark */}
           <Link
             href="/"
-            className="group shrink-0 flex items-center gap-2.5 sm:gap-3 focus:outline-none"
+            className="group shrink-0 flex items-center gap-3 focus:outline-none"
           >
-            <span className="h-6 sm:h-7 w-[2px] shrink-0 bg-[#B99A55] transition-all duration-500 group-hover:h-8" />
+            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-sm border border-[#B99A55]/40 bg-[#1c1c1c]">
+              <Image
+                src="/images/logo.png"
+                alt={settings.companyName[locale]}
+                fill
+                sizes="36px"
+                className="object-contain p-0.5"
+                priority
+              />
+            </div>
             <div className="flex flex-col min-w-0">
-              <span className="font-editorial text-sm sm:text-base xl:text-lg tracking-[0.06em] sm:tracking-[0.08em] uppercase font-bold text-[#F8F6F1] whitespace-nowrap leading-none">
+              <span className="font-editorial text-base xl:text-lg tracking-[0.06em] uppercase font-bold text-[#F8F6F1] whitespace-nowrap leading-none">
                 {settings.companyName[locale]}
               </span>
-              <span className="text-[9px] sm:text-[10px] tracking-[0.14em] uppercase font-semibold text-[#D8C49A] hidden md:block whitespace-nowrap mt-1 leading-none">
+              <span className="text-[9px] tracking-[0.14em] uppercase font-semibold text-[#D8C49A] hidden xl:block whitespace-nowrap mt-1 leading-none">
                 {settings.tagline[locale]}
               </span>
             </div>
@@ -81,7 +97,7 @@ export function Navbar({ items, settings }: NavbarProps) {
           {/* Desktop Navigation */}
           <nav
             aria-label="Main navigation"
-            className="hidden lg:flex items-center gap-5 xl:gap-7"
+            className="flex items-center gap-5 xl:gap-7"
           >
             {items.map((item) => {
               const active = pathname === item.href;
@@ -109,13 +125,13 @@ export function Navbar({ items, settings }: NavbarProps) {
           </nav>
 
           {/* Desktop Controls */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={switchLocale}
-              className="h-9 px-3.5 border border-[#F8F6F1]/30 hover:border-[#B99A55] text-xs font-semibold tracking-[0.14em] uppercase text-[#F8F6F1] transition-colors duration-300"
+              className="h-9 px-3.5 border border-[#F8F6F1]/30 hover:border-[#B99A55] text-xs font-semibold tracking-[0.1em] text-[#F8F6F1] whitespace-nowrap transition-colors duration-300"
             >
-              {t("language")}
+              {locale === "en" ? "العربية" : "English"}
             </button>
 
             <ThemeToggle className="border-[#F8F6F1]/30 text-[#F8F6F1]" />
@@ -123,7 +139,7 @@ export function Navbar({ items, settings }: NavbarProps) {
             <Link
               href="/contact"
               className={cn(
-                "ms-2 inline-flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-bold transition-all duration-400",
+                "ms-1 inline-flex items-center gap-2 px-4 py-2.5 text-xs uppercase tracking-[0.14em] font-bold whitespace-nowrap transition-all duration-400",
                 "bg-[#B99A55] text-[#141414] hover:bg-[#D8C49A]"
               )}
             >
@@ -131,24 +147,61 @@ export function Navbar({ items, settings }: NavbarProps) {
               <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
             </Link>
           </div>
+        </div>
 
-          {/* Mobile Controls */}
-          <div className="flex lg:hidden items-center gap-2.5">
+        {/* Mobile Two-Row Centered Navbar (Unscrollable Top Brand + Centered Controls Bar) */}
+        <div className="lg:hidden flex flex-col w-full">
+          {/* Top Row: Centered Brand Logo & Name */}
+          <div className="flex items-center justify-center px-4 py-2.5 border-b border-white/10">
+            <Link
+              href="/"
+              className="flex items-center justify-center gap-2.5 focus:outline-none max-w-full"
+            >
+              <div className="relative h-7 w-7 shrink-0 overflow-hidden rounded-sm border border-[#B99A55]/40 bg-[#1c1c1c]">
+                <Image
+                  src="/images/logo.png"
+                  alt={settings.companyName[locale]}
+                  fill
+                  sizes="28px"
+                  className="object-contain p-0.5"
+                  priority
+                />
+              </div>
+              <span className="font-editorial text-sm sm:text-base tracking-[0.06em] uppercase font-bold text-[#F8F6F1] whitespace-nowrap leading-none">
+                {settings.companyName[locale]}
+              </span>
+            </Link>
+          </div>
+
+          {/* Second Row: Centered Language (Full Word), Theme & Sidebar Menu */}
+          <div className="flex items-center justify-center gap-3 px-4 py-2">
             <button
               type="button"
               onClick={switchLocale}
-              className="h-9 px-2.5 border border-[#F8F6F1]/30 text-xs font-semibold tracking-[0.12em] text-[#F8F6F1]"
+              className="h-8 px-3 border border-[#F8F6F1]/30 hover:border-[#B99A55] text-xs font-semibold tracking-[0.08em] text-[#F8F6F1] whitespace-nowrap transition-colors"
             >
-              {locale === "en" ? "عربي" : "EN"}
+              {locale === "en" ? "العربية" : "English"}
             </button>
-            <ThemeToggle className="border-[#F8F6F1]/30 text-[#F8F6F1]" />
+
+            <ThemeToggle className="h-8 w-8 border-[#F8F6F1]/30 text-[#F8F6F1]" />
+
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? t("close") : t("menu")}
-              className="h-9 w-9 flex items-center justify-center border border-[#F8F6F1]/30 hover:border-[#B99A55] text-[#F8F6F1] transition-colors"
+              className="h-8 px-3 flex items-center justify-center gap-1.5 border border-[#F8F6F1]/30 hover:border-[#B99A55] text-[#F8F6F1] text-xs font-semibold uppercase tracking-[0.1em] whitespace-nowrap transition-colors"
             >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              {mobileOpen ? (
+                <>
+                  <X className="h-3.5 w-3.5" />
+                  <span>{t("close")}</span>
+                </>
+              ) : (
+                <>
+                  <Menu className="h-3.5 w-3.5" />
+                  <span>{t("menu")}</span>
+                </>
+              )}
             </button>
           </div>
         </div>
@@ -162,7 +215,7 @@ export function Navbar({ items, settings }: NavbarProps) {
             animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
             exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 bg-[#141414] text-[#F8F6F1] flex flex-col justify-between px-6 sm:px-10 pt-28 pb-10 overflow-y-auto"
+            className="fixed inset-0 z-40 bg-[#141414] text-[#F8F6F1] flex flex-col justify-between px-6 sm:px-10 pt-32 pb-10 overflow-y-auto"
           >
             <div className="absolute top-24 end-6 text-outlined-gold font-editorial text-7xl opacity-30 pointer-events-none">
               00

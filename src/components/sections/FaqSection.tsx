@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus, Minus } from "lucide-react";
@@ -18,6 +18,28 @@ export function FaqSection({
   const locale = useLocale() as Locale;
   const t = useTranslations("faq");
   const [openId, setOpenId] = useState<string | null>(faqs[0]?.id ?? null);
+  const itemRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("data-faq-id");
+            if (id) setOpenId(id);
+          }
+        }
+      },
+      {
+        rootMargin: "-32% 0px -45% 0px",
+        threshold: 0.1,
+      }
+    );
+
+    itemRefs.current.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [faqs]);
 
   return (
     <section className="relative bg-[var(--bg-primary)] py-section-lg">
@@ -43,6 +65,11 @@ export function FaqSection({
               return (
                 <div
                   key={faq.id}
+                  data-faq-id={faq.id}
+                  ref={(el) => {
+                    if (el) itemRefs.current.set(faq.id, el);
+                    else itemRefs.current.delete(faq.id);
+                  }}
                   className="border-b border-[var(--border-subtle)]"
                 >
                   <button

@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ArchitecturalButton } from "@/components/ui/Button";
 import { CoverflowCarousel } from "@/components/ui/CoverflowCarousel";
@@ -29,11 +30,18 @@ export function GallerySection() {
         </div>
 
         {/* Stacked Coverflow Carousel */}
-        <CoverflowCarousel
-          items={CAROUSEL_GALLERY_ITEMS}
-          locale={locale}
-          swipeHint={t("swipeHint")}
-        />
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <CoverflowCarousel
+            items={CAROUSEL_GALLERY_ITEMS}
+            locale={locale}
+            swipeHint={t("swipeHint")}
+          />
+        </motion.div>
       </div>
     </section>
   );

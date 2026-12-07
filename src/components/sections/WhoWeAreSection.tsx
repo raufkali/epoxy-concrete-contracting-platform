@@ -1,12 +1,56 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ImageReveal } from "@/components/ui/ImageReveal";
 import { ArchitecturalButton } from "@/components/ui/Button";
 import { GoldHairline } from "@/components/ui/ArchitecturalLines";
 import type { CompanyStat, Locale, WhoWeAreConfig } from "@/lib/data/types";
+
+function AnimatedStatValue({ value }: { value: string }) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const isInView = useInView(ref, { once: true, margin: "-40px" });
+
+  // Parse leading/embedded number and suffix/prefix (e.g. "12+", "420K", "100%")
+  const match = value.match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);
+  const target = match ? parseFloat(match[2]) : 0;
+  const prefix = match ? match[1] : "";
+  const suffix = match ? match[3] : value;
+  const isDecimal = match ? match[2].includes(".") : false;
+
+  const [display, setDisplay] = useState(match ? `${prefix}0${suffix}` : value);
+
+  useEffect(() => {
+    if (!isInView || !match) return;
+    const duration = 1400;
+    const startTime = performance.now();
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = target * eased;
+      const formatted = isDecimal
+        ? current.toFixed(1)
+        : Math.round(current).toLocaleString("en-US");
+      setDisplay(`${prefix}${formatted}${suffix}`);
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setDisplay(value);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [isInView, value, target, prefix, suffix, isDecimal, match]);
+
+  return <span ref={ref}>{display}</span>;
+}
 
 interface WhoWeAreSectionProps {
   config: WhoWeAreConfig;
@@ -95,7 +139,7 @@ export function WhoWeAreSection({ config, stats }: WhoWeAreSectionProps) {
                     >
                       <div className="flex items-baseline gap-1.5">
                         <span className="font-tech text-2xl sm:text-3xl lg:text-4xl font-medium text-[var(--text-primary)]">
-                          {stat.value}
+                          <AnimatedStatValue value={stat.value} />
                         </span>
                         {stat.unit?.[locale] && (
                           <span className="text-[11px] uppercase tracking-[0.16em] text-[#B99A55]">

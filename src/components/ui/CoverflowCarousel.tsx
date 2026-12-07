@@ -21,6 +21,7 @@ export function CoverflowCarousel({
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
 
   const pointerStartX = useRef<number | null>(null);
   const pointerStartY = useRef<number | null>(null);
@@ -45,6 +46,15 @@ export function CoverflowCarousel({
 
   const next = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
   const prev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
+
+  // Quick auto-advance when not paused or in lightbox
+  useEffect(() => {
+    if (total <= 1 || isPaused || lightboxOpen) return;
+    const timer = setInterval(() => {
+      setActiveIndex((cur) => (cur + 1) % total);
+    }, 2500);
+    return () => clearInterval(timer);
+  }, [total, isPaused, lightboxOpen]);
 
   // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -115,13 +125,17 @@ export function CoverflowCarousel({
         aria-label={locale === "ar" ? "معرض الصور" : "Project gallery carousel"}
         tabIndex={0}
         onKeyDown={handleKeyDown}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onTouchStart={() => setIsPaused(true)}
+        onTouchEnd={() => setIsPaused(false)}
         className="relative w-full select-none focus:outline-none"
       >
         {/* Carousel Stage */}
         <div
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
-          className="relative mx-auto flex items-center justify-center h-[300px] sm:h-[390px] md:h-[440px] lg:h-[480px] touch-pan-y cursor-grab active:cursor-grabbing overflow-hidden"
+          className="relative mx-auto flex items-center justify-center h-[335px] sm:h-[400px] md:h-[450px] lg:h-[490px] touch-pan-y cursor-grab active:cursor-grabbing overflow-hidden"
         >
           {/* Left Arrow */}
           <button
@@ -154,7 +168,7 @@ export function CoverflowCarousel({
                   ? 0.70
                   : 0.56;
 
-              const stepX = isMobile ? 64 : 112;
+              const stepX = isMobile ? 54 : 112;
               const translateX = offset * stepX;
               const zIndex = 40 - absOffset * 10;
               const opacity =
@@ -178,9 +192,9 @@ export function CoverflowCarousel({
                   }}
                   transition={{
                     type: "spring",
-                    stiffness: 260,
-                    damping: 28,
-                    mass: 0.85,
+                    stiffness: 280,
+                    damping: 26,
+                    mass: 0.8,
                   }}
                   onClick={() => {
                     if (didSwipe.current) return;
@@ -193,8 +207,8 @@ export function CoverflowCarousel({
                   style={{ zIndex }}
                   className={`absolute origin-center transition-shadow duration-300 ${
                     isCenter
-                      ? "w-[250px] sm:w-[370px] md:w-[440px] lg:w-[500px] cursor-pointer"
-                      : "w-[235px] sm:w-[345px] md:w-[410px] lg:w-[465px] cursor-pointer"
+                      ? "w-[292px] sm:w-[390px] md:w-[450px] lg:w-[510px] cursor-pointer"
+                      : "w-[260px] sm:w-[355px] md:w-[415px] lg:w-[470px] cursor-pointer"
                   }`}
                 >
                   {/* Crisp White Framed Card (matching reference carousel) */}

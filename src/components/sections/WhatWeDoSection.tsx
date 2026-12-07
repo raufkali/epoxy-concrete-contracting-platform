@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -18,6 +18,31 @@ export function WhatWeDoSection({ services }: { services: ServiceItem[] }) {
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(
     services[0]?.id ?? null
   );
+  const mobileItemRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const isMobileViewport = () => window.innerWidth < 1024;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!isMobileViewport()) return;
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("data-service-id");
+            if (id) setMobileExpanded(id);
+          }
+        }
+      },
+      {
+        rootMargin: "-32% 0px -45% 0px",
+        threshold: 0.1,
+      }
+    );
+
+    mobileItemRefs.current.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [services]);
 
   const activeService = services[activeIndex] ?? services[0];
 
@@ -152,6 +177,11 @@ export function WhatWeDoSection({ services }: { services: ServiceItem[] }) {
             return (
               <div
                 key={service.id}
+                data-service-id={service.id}
+                ref={(el) => {
+                  if (el) mobileItemRefs.current.set(service.id, el);
+                  else mobileItemRefs.current.delete(service.id);
+                }}
                 className="border-b border-[var(--border-subtle)]"
               >
                 <button
