@@ -54,18 +54,18 @@ export function Navbar({ items, settings }: NavbarProps) {
 
   return (
     <>
+      {/* Desktop Fixed Navbar */}
       <header
         className={cn(
-          "fixed top-0 inset-x-0 z-50 transition-all duration-500 ease-architectural backdrop-blur-md border-b overflow-x-hidden",
+          "hidden lg:block fixed top-0 inset-x-0 z-50 transition-all duration-500 ease-architectural backdrop-blur-md border-b overflow-x-hidden",
           isOverHero
             ? "bg-[#141414]/70 text-[#F8F6F1] border-[#B99A55]/30"
             : "bg-[#141414]/95 dark:bg-[#0B0B0B]/95 text-[#F8F6F1] border-[#B99A55]/45 shadow-[0_8px_30px_rgba(0,0,0,0.18)]"
         )}
       >
-        {/* Desktop Single-Row Navbar */}
         <div
           className={cn(
-            "hidden lg:flex mx-auto max-w-[1440px] px-10 xl:px-16 items-center justify-between gap-4 transition-all duration-500",
+            "flex mx-auto max-w-[1440px] px-10 xl:px-16 items-center justify-between gap-4 transition-all duration-500",
             isOverHero ? "py-4" : "py-3"
           )}
         >
@@ -74,13 +74,13 @@ export function Navbar({ items, settings }: NavbarProps) {
             href="/"
             className="group shrink-0 flex items-center gap-3 focus:outline-none"
           >
-            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-sm border border-[#B99A55]/40 bg-[#1c1c1c]">
+            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-sm border border-[#B99A55]/50 bg-[#141414]">
               <Image
                 src="/images/logo.png"
                 alt={settings.companyName[locale]}
                 fill
                 sizes="36px"
-                className="object-contain p-0.5"
+                className="object-cover"
                 priority
               />
             </div>
@@ -148,64 +148,65 @@ export function Navbar({ items, settings }: NavbarProps) {
             </Link>
           </div>
         </div>
-
-        {/* Mobile Two-Row Centered Navbar (Unscrollable Top Brand + Centered Controls Bar) */}
-        <div className="lg:hidden flex flex-col w-full">
-          {/* Top Row: Centered Brand Logo & Name */}
-          <div className="flex items-center justify-center px-4 py-2.5 border-b border-white/10">
-            <Link
-              href="/"
-              className="flex items-center justify-center gap-2.5 focus:outline-none max-w-full"
-            >
-              <div className="relative h-7 w-7 shrink-0 overflow-hidden rounded-sm border border-[#B99A55]/40 bg-[#1c1c1c]">
-                <Image
-                  src="/images/logo.png"
-                  alt={settings.companyName[locale]}
-                  fill
-                  sizes="28px"
-                  className="object-contain p-0.5"
-                  priority
-                />
-              </div>
-              <span className="font-editorial text-sm sm:text-base tracking-[0.06em] uppercase font-bold text-[#F8F6F1] whitespace-nowrap leading-none">
-                {settings.companyName[locale]}
-              </span>
-            </Link>
-          </div>
-
-          {/* Second Row: Centered Language (Full Word), Theme & Sidebar Menu */}
-          <div className="flex items-center justify-center gap-3 px-4 py-2">
-            <button
-              type="button"
-              onClick={switchLocale}
-              className="h-8 px-3 border border-[#F8F6F1]/30 hover:border-[#B99A55] text-xs font-semibold tracking-[0.08em] text-[#F8F6F1] whitespace-nowrap transition-colors"
-            >
-              {locale === "en" ? "العربية" : "English"}
-            </button>
-
-            <ThemeToggle className="h-8 w-8 border-[#F8F6F1]/30 text-[#F8F6F1]" />
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((v) => !v)}
-              aria-label={mobileOpen ? t("close") : t("menu")}
-              className="h-8 px-3 flex items-center justify-center gap-1.5 border border-[#F8F6F1]/30 hover:border-[#B99A55] text-[#F8F6F1] text-xs font-semibold uppercase tracking-[0.1em] whitespace-nowrap transition-colors"
-            >
-              {mobileOpen ? (
-                <>
-                  <X className="h-3.5 w-3.5" />
-                  <span>{t("close")}</span>
-                </>
-              ) : (
-                <>
-                  <Menu className="h-3.5 w-3.5" />
-                  <span>{t("menu")}</span>
-                </>
-              )}
-            </button>
-          </div>
-        </div>
       </header>
+
+      {/* Mobile Top Brand Bar (Not sticky - stays at top of page) */}
+      <div className="lg:hidden relative z-40 bg-[#141414] text-[#F8F6F1] border-b border-white/10">
+        <div className="flex items-center justify-center px-4 py-2.5">
+          <Link
+            href="/"
+            className="flex items-center justify-center gap-2.5 focus:outline-none max-w-full"
+          >
+            <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-sm border border-[#B99A55]/50 bg-[#141414]">
+              <Image
+                src="/images/logo.png"
+                alt={settings.companyName[locale]}
+                fill
+                sizes="32px"
+                className="object-cover"
+                priority
+              />
+            </div>
+            <span className="font-editorial text-sm sm:text-base tracking-[0.06em] uppercase font-bold text-[#F8F6F1] whitespace-nowrap leading-none">
+              {settings.companyName[locale]}
+            </span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Mobile Sticky Controls Bar (Language, Theme & Sidebar Menu) */}
+      <div className="lg:hidden sticky top-0 z-50 bg-[#141414]/95 dark:bg-[#0B0B0B]/95 backdrop-blur-md text-[#F8F6F1] border-b border-[#B99A55]/45 shadow-[0_8px_30px_rgba(0,0,0,0.18)]">
+        <div className="flex items-center justify-center gap-3 px-4 py-2">
+          <button
+            type="button"
+            onClick={switchLocale}
+            className="h-8 px-3 border border-[#F8F6F1]/30 hover:border-[#B99A55] text-xs font-semibold tracking-[0.08em] text-[#F8F6F1] whitespace-nowrap transition-colors"
+          >
+            {locale === "en" ? "العربية" : "English"}
+          </button>
+
+          <ThemeToggle className="h-8 w-8 border-[#F8F6F1]/30 text-[#F8F6F1]" />
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label={mobileOpen ? t("close") : t("menu")}
+            className="h-8 px-3 flex items-center justify-center gap-1.5 border border-[#F8F6F1]/30 hover:border-[#B99A55] text-[#F8F6F1] text-xs font-semibold uppercase tracking-[0.1em] whitespace-nowrap transition-colors"
+          >
+            {mobileOpen ? (
+              <>
+                <X className="h-3.5 w-3.5" />
+                <span>{t("close")}</span>
+              </>
+            ) : (
+              <>
+                <Menu className="h-3.5 w-3.5" />
+                <span>{t("menu")}</span>
+              </>
+            )}
+          </button>
+        </div>
+      </div>
 
       {/* Full-Screen Animated Mobile Menu */}
       <AnimatePresence>

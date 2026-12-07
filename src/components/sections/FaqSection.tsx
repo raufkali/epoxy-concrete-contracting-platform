@@ -22,23 +22,33 @@ export function FaqSection({
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    let settleTimer: ReturnType<typeof setTimeout> | null = null;
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             const id = entry.target.getAttribute("data-faq-id");
-            if (id) setOpenId(id);
+            if (id) {
+              if (settleTimer) clearTimeout(settleTimer);
+              settleTimer = setTimeout(() => {
+                setOpenId(id);
+              }, 140);
+            }
           }
         }
       },
       {
-        rootMargin: "-32% 0px -45% 0px",
-        threshold: 0.1,
+        rootMargin: "-38% 0px -38% 0px",
+        threshold: 0.15,
       }
     );
 
     itemRefs.current.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    return () => {
+      if (settleTimer) clearTimeout(settleTimer);
+      observer.disconnect();
+    };
   }, [faqs]);
 
   return (
@@ -101,7 +111,7 @@ export function FaqSection({
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
                         <p className="pb-6 ps-9 sm:ps-10 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)] max-w-2xl">

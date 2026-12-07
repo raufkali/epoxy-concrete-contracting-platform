@@ -23,6 +23,7 @@ export function WhatWeDoSection({ services }: { services: ServiceItem[] }) {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const isMobileViewport = () => window.innerWidth < 1024;
+    let settleTimer: ReturnType<typeof setTimeout> | null = null;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -30,18 +31,26 @@ export function WhatWeDoSection({ services }: { services: ServiceItem[] }) {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             const id = entry.target.getAttribute("data-service-id");
-            if (id) setMobileExpanded(id);
+            if (id) {
+              if (settleTimer) clearTimeout(settleTimer);
+              settleTimer = setTimeout(() => {
+                setMobileExpanded(id);
+              }, 140);
+            }
           }
         }
       },
       {
-        rootMargin: "-32% 0px -45% 0px",
-        threshold: 0.1,
+        rootMargin: "-38% 0px -38% 0px",
+        threshold: 0.15,
       }
     );
 
     mobileItemRefs.current.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    return () => {
+      if (settleTimer) clearTimeout(settleTimer);
+      observer.disconnect();
+    };
   }, [services]);
 
   const activeService = services[activeIndex] ?? services[0];
@@ -214,7 +223,7 @@ export function WhatWeDoSection({ services }: { services: ServiceItem[] }) {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
                       <div className="pb-6 space-y-4">
