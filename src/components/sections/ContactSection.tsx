@@ -43,7 +43,7 @@ export function ContactSection({
   });
 
   const whatsappNumber =
-    settings.whatsapp.replace(/[^0-9]/g, "") || "971538826426";
+    settings.whatsapp.replace(/[^0-9]/g, "") || "966538826426";
   const whatsappHref = `https://wa.me/${whatsappNumber}`;
   const [lastWhatsappUrl, setLastWhatsappUrl] = useState<string>(whatsappHref);
 

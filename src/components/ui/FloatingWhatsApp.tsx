@@ -11,7 +11,7 @@ export function FloatingWhatsApp({
   whatsapp?: string;
 }) {
   const locale = useLocale() as Locale;
-  const cleanNumber = whatsapp.replace(/[^0-9]/g, "") || "971538826426";
+  const cleanNumber = whatsapp.replace(/[^0-9]/g, "") || "966538826426";
   const greeting =
     locale === "ar"
       ? "مرحباً، أود الاستفسار عن خدمات الإيبوكسي والخرسانة المصقولة."
