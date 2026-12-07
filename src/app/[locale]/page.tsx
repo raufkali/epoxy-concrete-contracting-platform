@@ -3,6 +3,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { WhoWeAreSection } from "@/components/sections/WhoWeAreSection";
 import { WhatWeDoSection } from "@/components/sections/WhatWeDoSection";
 import { SelectedWorkSection } from "@/components/sections/SelectedWorkSection";
+import { GallerySection } from "@/components/sections/GallerySection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import {
@@ -51,15 +52,25 @@ export default async function HomePage({
     whoWeAre: <WhoWeAreSection key="whoWeAre" config={whoWeAre} stats={stats} />,
     services: <WhatWeDoSection key="services" services={services} />,
     projects: <SelectedWorkSection key="projects" projects={projects} />,
+    gallery: <GallerySection key="gallery" />,
     contact: (
       <ContactSection key="contact" settings={settings} services={services} />
     ),
     faq: <FaqSection key="faq" faqs={faqs.slice(0, 6)} />,
   };
 
+  const hasGallery = sectionOrder.some((s) => s.id === "gallery");
+  const effectiveOrder = hasGallery
+    ? sectionOrder
+    : [
+        ...sectionOrder.slice(0, 4),
+        { id: "gallery" as const, enabled: true, order: 5 },
+        ...sectionOrder.slice(4),
+      ];
+
   return (
     <>
-      {sectionOrder
+      {effectiveOrder
         .filter((s) => s.enabled)
         .map((s) => sectionMap[s.id])}
     </>

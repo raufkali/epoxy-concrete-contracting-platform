@@ -31,15 +31,43 @@ export async function generateMetadata({
   const settings = await getSiteSettings();
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
+  const title = `${settings.companyName[loc]} — ${settings.tagline[loc]}`;
+  const description =
+    loc === "ar"
+      ? "بلال لتشطيب الأرضيات — تشطيب الأرضيات الخرسانية السعودية، تسوية الخرسانة بالليزر، المروحة الميكانيكية، الخرسانة المصقولة، وأرضيات الإيبوكسي للمستودعات والفلل والمعارض في الرياض وجدة والدمام."
+      : "Bilal Floors Finishing — Saudia Concrete floor finishing specialists. Precision laser-screed concrete leveling, power-troweled slabs, polished concrete, and industrial epoxy flooring across Riyadh, Jeddah, Dammam, and Saudi Arabia.";
+
   return {
     title: {
-      default: `${settings.companyName[loc]} — ${settings.tagline[loc]}`,
+      default: title,
       template: `%s | ${settings.companyName[loc]}`,
     },
-    description:
+    description,
+    keywords:
       loc === "ar"
-        ? "حلول إيبوكسي معماري وخرسانة مصقولة بدقة هندسية للمشاريع السكنية والتجارية والمعارض الفاخرة."
-        : "Precision-crafted architectural epoxy flooring and mechanically honed concrete for luxury residential, gallery, and commercial spaces.",
+        ? [
+            "بلال لتشطيب الأرضيات",
+            "تشطيب الأرضيات الخرسانية السعودية",
+            "تشطيب خرسانة بالمروحة",
+            "خرسانة مصقولة الرياض",
+            "أرضيات إيبوكسي السعودية",
+            "مقاول أرضيات خرسانية",
+            "تسوية خرسانة بالليزر",
+            "أرضيات مستودعات صناعية",
+          ]
+        : [
+            "Bilal Floors Finishing",
+            "Saudia Concrete floor finishing",
+            "concrete floor finishing Saudi Arabia",
+            "polished concrete Riyadh",
+            "epoxy flooring Saudi Arabia",
+            "power troweled concrete KSA",
+            "laser screed concrete Saudi Arabia",
+            "industrial warehouse flooring Riyadh Jeddah Dammam",
+          ],
+    authors: [{ name: settings.companyName[loc] }],
+    creator: settings.companyName[loc],
+    publisher: settings.companyName[loc],
     metadataBase: new URL(baseUrl),
     alternates: {
       canonical: `/${loc}`,
@@ -48,10 +76,36 @@ export async function generateMetadata({
         ar: "/ar",
       },
     },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     openGraph: {
       type: "website",
-      locale: loc === "ar" ? "ar_AE" : "en_US",
+      locale: loc === "ar" ? "ar_SA" : "en_US",
+      title,
+      description,
       siteName: settings.companyName[loc],
+      images: [
+        {
+          url: "/images/hero-architectural.jpg",
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
       images: ["/images/hero-architectural.jpg"],
     },
   };
@@ -80,6 +134,7 @@ export default async function LocaleLayout({
   ]);
 
   const loc = locale as Locale;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
@@ -87,7 +142,23 @@ export default async function LocaleLayout({
     description: settings.tagline[loc],
     email: settings.email,
     telephone: settings.phone,
-    url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    url: siteUrl,
+    image: `${siteUrl}/images/hero-architectural.jpg`,
+    areaServed: {
+      "@type": "Country",
+      name: "Saudi Arabia",
+    },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: settings.address[loc],
+      addressLocality: "Riyadh",
+      addressCountry: "SA",
+    },
+    sameAs: [
+      settings.socials.instagram,
+      settings.socials.linkedin,
+      settings.socials.behance,
+    ].filter(Boolean),
   };
 
   return (

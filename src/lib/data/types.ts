@@ -52,7 +52,7 @@ export interface WhoWeAreConfig {
 }
 
 export interface HomepageSectionOrder {
-  id: "hero" | "whoWeAre" | "services" | "projects" | "contact" | "faq";
+  id: "hero" | "whoWeAre" | "services" | "projects" | "gallery" | "contact" | "faq";
   enabled: boolean;
   order: number;
 }

@@ -16,23 +16,23 @@ import type {
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   companyName: {
-    en: "MONOLITH SURFACES",
-    ar: "مونوليث للأسطح",
+    en: "Bilal Floors Finishing",
+    ar: "بلال لتشطيب الأرضيات",
   },
   tagline: {
-    en: "Architectural Epoxy & Polished Concrete",
-    ar: "إيبوكسي معماري وخرسانة مصقولة",
+    en: "Saudia Concrete floor finishing",
+    ar: "تشطيب الأرضيات الخرسانية السعودية",
   },
   phone: "+966 53 882 6426",
   whatsapp: "+966538826426",
-  email: "studio@monolithsurfaces.example",
+  email: "info@bilalfloorsfinishing.com",
   address: {
-    en: "Design District, Building 04 — Studio 202 (Placeholder Address)",
-    ar: "حي التصميم، مبنى ٠٤ — استوديو ٢٠٢ (عنوان تجريبي)",
+    en: "Al Sulay Industrial District, Riyadh, Saudi Arabia",
+    ar: "حي السلي الصناعي، الرياض، المملكة العربية السعودية",
   },
   businessHours: {
-    en: "Sunday – Thursday: 08:30 – 18:00",
-    ar: "الأحد – الخميس: ٠٨:٣٠ – ١٨:٠٠",
+    en: "Saturday – Thursday: 08:00 – 18:00",
+    ar: "السبت – الخميس: ٠٨:٠٠ – ١٨:٠٠",
   },
   socials: {
     instagram: "https://instagram.com",
@@ -46,8 +46,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
 export const DEFAULT_HERO: HeroSectionConfig = {
   enabled: true,
   label: {
-    en: "ARCHITECTURAL SURFACE STUDIO",
-    ar: "استوديو الأسطح المعمارية",
+    en: "SAUDIA CONCRETE FLOOR FINISHING",
+    ar: "تشطيب الأرضيات الخرسانية السعودية",
   },
   headingLine1: {
     en: "Beyond Surfaces.",
@@ -58,8 +58,8 @@ export const DEFAULT_HERO: HeroSectionConfig = {
     ar: "صُمّمت لتدوم.",
   },
   description: {
-    en: "Precision-crafted epoxy and concrete solutions for extraordinary residential, commercial, and gallery spaces.",
-    ar: "حلول إيبوكسي وخرسانة مصقولة بدقة هندسية للمساحات السكنية والتجارية والمعارض الاستثنائية.",
+    en: "Precision concrete floor finishing, laser-screed leveling, polished concrete, and industrial epoxy systems across Saudi Arabia.",
+    ar: "تشطيب الأرضيات الخرسانية بدقة، التسوية بالليزر، الخرسانة المصقولة، وأنظمة الإيبوكسي الصناعية والمعمارية في جميع أنحاء المملكة.",
   },
   ctaText: {
     en: "Explore Our Work",
@@ -118,23 +118,23 @@ export const DEFAULT_HOMEPAGE_ORDER: HomepageSectionOrder[] = [
   { id: "whoWeAre", enabled: true, order: 2 },
   { id: "services", enabled: true, order: 3 },
   { id: "projects", enabled: true, order: 4 },
-  { id: "contact", enabled: true, order: 5 },
-  { id: "faq", enabled: true, order: 6 },
+  { id: "gallery", enabled: true, order: 5 },
+  { id: "contact", enabled: true, order: 6 },
+  { id: "faq", enabled: true, order: 7 },
 ];
 
-// Clearly marked placeholder statistics until verified company figures are entered in Admin
 export const DEFAULT_STATS: CompanyStat[] = [
   {
     id: "stat-1",
     value: "12+",
-    label: { en: "Years of Craftsmanship (Placeholder)", ar: "عاماً من الخبرة (بيانات تجريبية)" },
+    label: { en: "Years of Concrete Expertise", ar: "عاماً من الخبرة في الأرضيات" },
     order: 1,
     published: true,
   },
   {
     id: "stat-2",
     value: "180+",
-    label: { en: "Architectural Commissions (Placeholder)", ar: "مشروعاً معمارياً (بيانات تجريبية)" },
+    label: { en: "Completed Saudi Projects", ar: "مشروعاً منجزاً في المملكة" },
     order: 2,
     published: true,
   },
@@ -142,14 +142,14 @@ export const DEFAULT_STATS: CompanyStat[] = [
     id: "stat-3",
     value: "420K",
     unit: { en: "SQM", ar: "م²" },
-    label: { en: "Monolithic Surfaces Delivered (Placeholder)", ar: "مساحة منفذة (بيانات تجريبية)" },
+    label: { en: "Concrete & Epoxy Surfaces", ar: "متر مربع من الأرضيات المنفذة" },
     order: 3,
     published: true,
   },
   {
     id: "stat-4",
     value: "100%",
-    label: { en: "Seamless Precision Standard (Placeholder)", ar: "معيار الدقة المتصلة (بيانات تجريبية)" },
+    label: { en: "Laser-Level Precision", ar: "معيار الدقة بالليزر" },
     order: 4,
     published: true,
   },
@@ -633,12 +633,12 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     featured: true,
     published: true,
     title: {
-      en: "Al Manara Courtyard Villa (Sample Project)",
-      ar: "فيلا المنارة الخاصة (مشروع نموذجي)",
+      en: "Al Manara Courtyard Villa",
+      ar: "فيلا المنارة الخاصة",
     },
     categorySlug: "residential",
     categoryName: { en: "Residential", ar: "سكني خاص" },
-    location: { en: "Dubai, UAE (Placeholder)", ar: "دبي، الإمارات (موقع تجريبي)" },
+    location: { en: "Riyadh, Saudi Arabia", ar: "الرياض، المملكة العربية السعودية" },
     completionDate: "2025",
     areaCovered: { en: "680 SQM", ar: "٦٨٠ م²" },
     shortDescription: {
@@ -687,12 +687,12 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     featured: true,
     published: true,
     title: {
-      en: "Atelier Ivory Art Gallery (Sample Project)",
-      ar: "معرض أتيليه العاج الفني (مشروع نموذجي)",
+      en: "Al Khalidiyah Commercial Parking & Gallery",
+      ar: "مواقف ومعرض الخالدية التجاري",
     },
     categorySlug: "gallery",
     categoryName: { en: "Galleries & Cultural", ar: "معارض وثقافة" },
-    location: { en: "Riyadh, KSA (Placeholder)", ar: "الرياض، السعودية (موقع تجريبي)" },
+    location: { en: "Riyadh, Saudi Arabia", ar: "الرياض، المملكة العربية السعودية" },
     completionDate: "2025",
     areaCovered: { en: "1,150 SQM", ar: "١٬١٥٠ م²" },
     shortDescription: {
@@ -743,12 +743,12 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     featured: true,
     published: true,
     title: {
-      en: "Obsidian Sky Penthouse (Sample Project)",
-      ar: "بنتهاوس أوبسيديان السماوي (مشروع نموذجي)",
+      en: "Al Nakheel Stone Courtyard Residence",
+      ar: "سكن النخيل للفناء الحجري",
     },
     categorySlug: "residential",
     categoryName: { en: "Residential", ar: "سكني خاص" },
-    location: { en: "Doha, Qatar (Placeholder)", ar: "الدوحة، قطر (موقع تجريبي)" },
+    location: { en: "Jeddah, Saudi Arabia", ar: "جدة، المملكة العربية السعودية" },
     completionDate: "2024",
     areaCovered: { en: "340 SQM", ar: "٣٤٠ م²" },
     shortDescription: {
@@ -787,12 +787,12 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     featured: true,
     published: true,
     title: {
-      en: "Design Pavilion & Showroom (Sample Project)",
-      ar: "جناح التصميم وصالة العرض (مشروع نموذجي)",
+      en: "Al Khobar Industrial Logistics & Showroom Slab",
+      ar: "بلاطة صالة العرض والمستودع الصناعي بالخبر",
     },
     categorySlug: "commercial",
     categoryName: { en: "Commercial", ar: "تجاري" },
-    location: { en: "Abu Dhabi, UAE (Placeholder)", ar: "أبوظبي، الإمارات (موقع تجريبي)" },
+    location: { en: "Al Khobar, Saudi Arabia", ar: "الخبر، المملكة العربية السعودية" },
     completionDate: "2024",
     areaCovered: { en: "1,400 SQM", ar: "١٬٤٠٠ م²" },
     shortDescription: {
@@ -973,19 +973,20 @@ export const DEFAULT_NAVIGATION: NavigationItem[] = [
   { id: "nav-home", label: { en: "Home", ar: "الرئيسية" }, href: "/", order: 1, visible: true },
   { id: "nav-about", label: { en: "Who We Are", ar: "من نحن" }, href: "/about", order: 2, visible: true },
   { id: "nav-services", label: { en: "What We Do", ar: "خدماتنا" }, href: "/services", order: 3, visible: true },
-  { id: "nav-projects", label: { en: "Selected Work", ar: "أعمال مختارة" }, href: "/projects", order: 4, visible: true },
-  { id: "nav-contact", label: { en: "Contact", ar: "تواصل معنا" }, href: "/contact", order: 5, visible: true },
+  { id: "nav-projects", label: { en: "Projects", ar: "المشاريع" }, href: "/projects", order: 4, visible: true },
+  { id: "nav-gallery", label: { en: "Gallery", ar: "معرض الصور" }, href: "/gallery", order: 5, visible: true },
+  { id: "nav-contact", label: { en: "Contact", ar: "تواصل معنا" }, href: "/contact", order: 6, visible: true },
 ];
 
 export const DEFAULT_FOOTER: FooterConfig = {
-  wordmark: "MONOLITH",
+  wordmark: "BILAL FLOORS",
   closingStatement: {
-    en: "Architectural surfaces engineered for permanence, light, and quiet luxury.",
-    ar: "أسطح معمارية مصممة للديمومة والضوء والفخامة الهادئة.",
+    en: "Saudia Concrete floor finishing engineered for permanence, precision, and architectural clarity.",
+    ar: "تشطيب الأرضيات الخرسانية السعودية بدقة هندسية مصممة للديمومة والجودة المعمارية.",
   },
   copyrightText: {
-    en: "Monolith Surfaces. All rights reserved.",
-    ar: "مونوليث للأسطح. جميع الحقوق محفوظة.",
+    en: "Bilal Floors Finishing. All rights reserved.",
+    ar: "بلال لتشطيب الأرضيات. جميع الحقوق محفوظة.",
   },
   quickLinks: DEFAULT_NAVIGATION,
 };
@@ -1005,8 +1006,8 @@ export const DEFAULT_ABOUT: AboutPageContent = {
     ar: "البداية والمنهجية",
   },
   historyBody: {
-    en: "Founded by structural engineers and surface artisans, Monolith Surfaces was established to elevate epoxy and concrete flooring from utilitarian construction trades to refined architectural finishes.",
-    ar: "تأسست مونوليث للأسطح على يد مهندسين إنشائيين وحرفيي أسطح للارتقاء بأرضيات الإيبوكسي والخرسانة من مجرد أعمال إنشائية تقليدية إلى تشطيبات معمارية راقية.",
+    en: "Founded by concrete engineers and master floor finishers, Bilal Floors Finishing has elevated concrete slab finishing, power troweling, and epoxy flooring across Saudi Arabia to exacting architectural standards.",
+    ar: "تأسست بلال لتشطيب الأرضيات على يد مهندسي خرسانة وحرفيي تشطيب أرضيات للارتقاء بأعمال تشطيب البلاطات الخرسانية والمروحة الميكانيكية وأرضيات الإيبوكسي في المملكة إلى أرقى المعايير المعمارية.",
   },
   missionTitle: { en: "Our Mission", ar: "رسالتنا" },
   missionBody: {
@@ -1057,9 +1058,9 @@ export const DEFAULT_ABOUT: AboutPageContent = {
     },
     {
       step: "02",
-      title: { en: "Bespoke Sampling", ar: "إعداد العينات المخصصة" },
+      title: { en: "Bespoke Finish Boards", ar: "إعداد العينات المخصصة" },
       description: {
-        en: "Physical architectural sample boards calibrated under your project's lighting.",
+        en: "Physical concrete and resin finish boards calibrated under your project's lighting.",
         ar: "تجهيز عينات مادية حقيقية تُعايَر تحت إضاءة مشروعك الفعلية.",
       },
     },

@@ -62,7 +62,7 @@ export function AdminSidebar({
             CMS Studio
           </span>
           <span className="text-sm font-semibold text-white">
-            Monolith Surfaces
+            Bilal Floors Finishing
           </span>
         </div>
         <div className="flex items-center gap-1">
@@ -143,7 +143,7 @@ export function AdminSidebar({
               CMS Studio
             </span>
             <span className="text-sm font-semibold text-white">
-              Monolith Surfaces
+              Bilal Floors Finishing
             </span>
           </div>
         </div>

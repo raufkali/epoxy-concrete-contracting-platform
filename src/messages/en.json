@@ -34,9 +34,9 @@
   },
   "projects": {
     "sectionNumber": "04",
-    "label": "Selected Work",
-    "heading": "Curated Commissions.",
-    "subheading": "Monolithic floors and architectural surfaces crafted across residences, galleries, and commercial landmarks.",
+    "label": "Completed Projects",
+    "heading": "Signature Installations.",
+    "subheading": "Concrete floors, power-troweled slabs, and architectural epoxy systems delivered across Saudi Arabia.",
     "viewAll": "View All Projects",
     "allCategories": "All",
     "location": "Location",
@@ -53,8 +53,22 @@
     "relatedProjects": "Further Commissions",
     "inquireProject": "Discuss a Similar Project"
   },
-  "contact": {
+  "gallery": {
     "sectionNumber": "05",
+    "label": "Field Gallery",
+    "heading": "Craft in Every Pour.",
+    "subheading": "Explore real site photographs of our laser-leveled concrete slabs, power-troweled finishes, and seamless epoxy installations across Saudi Arabia.",
+    "viewAll": "View All Gallery",
+    "swipeHint": "Swipe or use arrows to browse",
+    "allPhotos": "All Works",
+    "filterConcrete": "Concrete Finishing",
+    "filterEpoxy": "Epoxy & Coatings",
+    "filterIndustrial": "Industrial & Parking",
+    "photoCount": "Photographs",
+    "close": "Close"
+  },
+  "contact": {
+    "sectionNumber": "06",
     "label": "Contact Us",
     "heading": "Let's Build Something Exceptional.",
     "subheading": "Share your architectural drawings, square meterage, and timeline for a tailored surface specification.",
@@ -86,7 +100,7 @@
     }
   },
   "faq": {
-    "sectionNumber": "06",
+    "sectionNumber": "07",
     "label": "Frequently Asked Questions",
     "heading": "Technical Clarity.",
     "subheading": "Essential specifications on durability, preparation, timelines, and long-term care.",
@@ -109,7 +123,7 @@
     "philosophy": "Philosophy",
     "values": "Core Principles",
     "process": "Studio Methodology",
-    "ctaHeading": "Specify Monolith for Your Next Space."
+    "ctaHeading": "Specify Bilal Floors Finishing for Your Next Space."
   },
   "footer": {
     "navigation": "Navigation",

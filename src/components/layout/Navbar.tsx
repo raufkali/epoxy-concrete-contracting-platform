@@ -61,18 +61,18 @@ export function Navbar({ items, settings }: NavbarProps) {
             : "bg-[#141414]/95 dark:bg-[#0B0B0B]/95 text-[#F8F6F1] border-[#B99A55]/45 shadow-[0_8px_30px_rgba(0,0,0,0.18)] py-3.5"
         )}
       >
-        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16 flex items-center justify-between gap-6">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-16 flex items-center justify-between gap-4">
           {/* Brand Wordmark */}
           <Link
             href="/"
-            className="group flex items-center gap-3 focus:outline-none"
+            className="group shrink-0 flex items-center gap-2.5 sm:gap-3 focus:outline-none"
           >
-            <span className="h-7 w-[2px] bg-[#B99A55] transition-all duration-500 group-hover:h-9" />
-            <div className="flex flex-col">
-              <span className="font-editorial text-lg sm:text-xl tracking-[0.14em] uppercase font-bold text-[#F8F6F1]">
+            <span className="h-6 sm:h-7 w-[2px] shrink-0 bg-[#B99A55] transition-all duration-500 group-hover:h-8" />
+            <div className="flex flex-col min-w-0">
+              <span className="font-editorial text-sm sm:text-base xl:text-lg tracking-[0.06em] sm:tracking-[0.08em] uppercase font-bold text-[#F8F6F1] whitespace-nowrap leading-none">
                 {settings.companyName[locale]}
               </span>
-              <span className="text-[10px] tracking-[0.24em] uppercase font-semibold text-[#D8C49A] hidden sm:block">
+              <span className="text-[9px] sm:text-[10px] tracking-[0.14em] uppercase font-semibold text-[#D8C49A] hidden md:block whitespace-nowrap mt-1 leading-none">
                 {settings.tagline[locale]}
               </span>
             </div>
@@ -81,7 +81,7 @@ export function Navbar({ items, settings }: NavbarProps) {
           {/* Desktop Navigation */}
           <nav
             aria-label="Main navigation"
-            className="hidden lg:flex items-center gap-8"
+            className="hidden lg:flex items-center gap-5 xl:gap-7"
           >
             {items.map((item) => {
               const active = pathname === item.href;
@@ -90,7 +90,7 @@ export function Navbar({ items, settings }: NavbarProps) {
                   key={item.id}
                   href={item.href}
                   className={cn(
-                    "relative text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-300 py-1.5",
+                    "relative text-xs font-semibold uppercase tracking-[0.14em] whitespace-nowrap transition-colors duration-300 py-1.5",
                     active
                       ? "text-[#D8C49A]"
                       : "text-[#F8F6F1]/90 hover:text-[#D8C49A]"

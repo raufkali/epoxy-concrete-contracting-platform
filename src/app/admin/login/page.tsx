@@ -45,7 +45,7 @@ export default function AdminLoginPage() {
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-amber-400 text-xs uppercase tracking-[0.2em] font-semibold">
             <Lock className="h-3.5 w-3.5" />
-            <span>Monolith CMS</span>
+            <span>Bilal Floors CMS</span>
           </div>
           <h1 className="text-2xl font-semibold text-white">
             Administrator Sign In
