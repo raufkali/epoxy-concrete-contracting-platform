@@ -6,7 +6,7 @@ import { MessageCircle } from "lucide-react";
 import type { Locale } from "@/lib/data/types";
 
 export function FloatingWhatsApp({
-  whatsapp = "+971538826426",
+  whatsapp = "+966538826426",
 }: {
   whatsapp?: string;
 }) {
