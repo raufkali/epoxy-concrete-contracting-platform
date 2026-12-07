@@ -23,8 +23,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     en: "Architectural Epoxy & Polished Concrete",
     ar: "إيبوكسي معماري وخرسانة مصقولة",
   },
-  phone: "+971 53 882 6426",
-  whatsapp: "+971538826426",
+  phone: "+966 53 882 6426",
+  whatsapp: "+966538826426",
   email: "studio@monolithsurfaces.example",
   address: {
     en: "Design District, Building 04 — Studio 202 (Placeholder Address)",
