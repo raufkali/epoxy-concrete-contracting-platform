@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { ArrowUpRight } from "lucide-react";
@@ -5,8 +6,26 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ImageReveal } from "@/components/ui/ImageReveal";
 import { getServices } from "@/lib/data/cms";
 import type { Locale } from "@/lib/data/types";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isAr = locale === "ar";
+  return buildPageMetadata({
+    locale,
+    path: "/services",
+    title: isAr ? "خدماتنا" : "Our Services",
+    description: isAr
+      ? "خدمات تشطيب الأرضيات الخرسانية، تسوية الليزر، المروحة الميكانيكية، الخرسانة المصقولة، وأرضيات الإيبوكسي للمشاريع الصناعية والتجارية والسكنية في السعودية."
+      : "Specialized concrete floor finishing, laser-screed leveling, power-troweling, polished concrete, and industrial epoxy flooring services across Saudi Arabia.",
+  });
+}
 
 export default async function ServicesPage({
   params,

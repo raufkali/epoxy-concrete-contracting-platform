@@ -1,10 +1,29 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Clock } from "lucide-react";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { getServices, getSiteSettings } from "@/lib/data/cms";
 import type { Locale } from "@/lib/data/types";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isAr = locale === "ar";
+  return buildPageMetadata({
+    locale,
+    path: "/contact",
+    title: isAr ? "اتصل بنا" : "Contact & Site Inspection",
+    description: isAr
+      ? "تواصل مع بلال لتشطيب الأرضيات لحجز معاينة موقع أو طلب عرض سعر لتشطيب الأرضيات الخرسانية والإيبوكسي في المملكة العربية السعودية."
+      : "Contact Bilal Floors Finishing to schedule a site inspection or request a quotation for concrete floor finishing and epoxy flooring in Saudi Arabia.",
+  });
+}
 
 export default async function ContactPage({
   params,

@@ -16,6 +16,7 @@ import {
   getSiteSettings,
 } from "@/lib/data/cms";
 import type { Locale } from "@/lib/data/types";
+import { SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -29,7 +30,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const loc = (locale === "ar" ? "ar" : "en") as Locale;
   const settings = await getSiteSettings();
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const baseUrl = SITE_URL;
 
   const title = `${settings.companyName[loc]} — ${settings.tagline[loc]}`;
   const description =
@@ -74,6 +75,7 @@ export async function generateMetadata({
       languages: {
         en: "/en",
         ar: "/ar",
+        "x-default": "/en",
       },
     },
     robots: {
@@ -90,6 +92,8 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       locale: loc === "ar" ? "ar_SA" : "en_US",
+      alternateLocale: loc === "ar" ? ["en_US"] : ["ar_SA"],
+      url: `${baseUrl}/${loc}`,
       title,
       description,
       siteName: settings.companyName[loc],
@@ -134,15 +138,17 @@ export default async function LocaleLayout({
   ]);
 
   const loc = locale as Locale;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = SITE_URL;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
+    "@id": `${siteUrl}/#organization`,
     name: settings.companyName[loc],
     description: settings.tagline[loc],
     email: settings.email,
     telephone: settings.phone,
     url: siteUrl,
+    logo: `${siteUrl}/images/logo.png`,
     image: `${siteUrl}/images/hero-architectural.jpg`,
     areaServed: {
       "@type": "Country",

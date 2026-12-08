@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -12,12 +13,33 @@ import {
   getServices,
 } from "@/lib/data/cms";
 import type { Locale } from "@/lib/data/types";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
 export async function generateStaticParams() {
   const projects = await getProjects();
   return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const loc = (locale === "ar" ? "ar" : "en") as Locale;
+  const project = await getProjectBySlug(slug);
+  if (!project) return {};
+
+  return buildPageMetadata({
+    locale: loc,
+    path: `/projects/${slug}`,
+    title: project.seo?.title[loc] || project.title[loc],
+    description:
+      project.seo?.description[loc] || project.shortDescription[loc],
+    image: project.heroImage || undefined,
+  });
 }
 
 export default async function ProjectDetailPage({

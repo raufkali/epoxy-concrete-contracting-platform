@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -11,12 +12,33 @@ import {
   getServices,
 } from "@/lib/data/cms";
 import type { Locale } from "@/lib/data/types";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
 export async function generateStaticParams() {
   const services = await getServices();
   return services.map((s) => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const loc = (locale === "ar" ? "ar" : "en") as Locale;
+  const service = await getServiceBySlug(slug);
+  if (!service) return {};
+
+  return buildPageMetadata({
+    locale: loc,
+    path: `/services/${slug}`,
+    title: service.seo?.title[loc] || service.title[loc],
+    description:
+      service.seo?.description[loc] || service.shortDescription[loc],
+    image: service.heroImage || undefined,
+  });
 }
 
 export default async function ServiceDetailPage({

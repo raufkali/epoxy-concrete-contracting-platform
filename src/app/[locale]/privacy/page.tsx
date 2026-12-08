@@ -1,5 +1,24 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/lib/data/types";
+import { buildPageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isAr = locale === "ar";
+  return buildPageMetadata({
+    locale,
+    path: "/privacy",
+    title: isAr ? "سياسة الخصوصية" : "Privacy Policy",
+    description: isAr
+      ? "سياسة الخصوصية وحماية البيانات لموقع بلال لتشطيب الأرضيات."
+      : "Privacy policy and data protection practices for Bilal Floors Finishing.",
+  });
+}
 
 export default async function PrivacyPage({
   params,

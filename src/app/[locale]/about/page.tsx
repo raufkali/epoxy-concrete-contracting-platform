@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -6,8 +7,26 @@ import { ArchitecturalButton } from "@/components/ui/Button";
 import { GoldHairline } from "@/components/ui/ArchitecturalLines";
 import { getAboutContent, getCompanyStats } from "@/lib/data/cms";
 import type { Locale } from "@/lib/data/types";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isAr = locale === "ar";
+  return buildPageMetadata({
+    locale,
+    path: "/about",
+    title: isAr ? "من نحن" : "About Us",
+    description: isAr
+      ? "تعرف على خبرة بلال لتشطيب الأرضيات في تسوية الخرسانة بالليزر، المروحة الميكانيكية، الخرسانة المصقولة، وأنظمة الإيبوكسي في المملكة العربية السعودية."
+      : "Learn about Bilal Floors Finishing and our expertise in laser-screed concrete leveling, power-troweled slabs, polished concrete, and epoxy systems across Saudi Arabia.",
+  });
+}
 
 export default async function AboutPage({
   params,

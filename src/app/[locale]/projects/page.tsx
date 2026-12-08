@@ -1,10 +1,29 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectsArchiveClient } from "@/components/sections/ProjectsArchiveClient";
 import { getProjectCategories, getProjects } from "@/lib/data/cms";
 import type { Locale } from "@/lib/data/types";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isAr = locale === "ar";
+  return buildPageMetadata({
+    locale,
+    path: "/projects",
+    title: isAr ? "المشاريع" : "Projects Portfolio",
+    description: isAr
+      ? "استكشف مشاريع بلال لتشطيب الأرضيات الخرسانية والإيبوكسي للمستودعات، الفلل، المعارض، والمباني التجارية في الرياض وجدة والدمام."
+      : "Explore completed concrete floor finishing, polished concrete, and epoxy flooring projects for warehouses, villas, and commercial spaces in Saudi Arabia.",
+  });
+}
 
 export default async function ProjectsPage({
   params,
