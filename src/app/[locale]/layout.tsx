@@ -9,6 +9,7 @@ import { LenisProvider } from "@/components/providers/LenisProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
+import { CompanyBannerPopup } from "@/components/ui/CompanyBannerPopup";
 import {
   getFooterConfig,
   getNavigation,
@@ -197,6 +198,10 @@ export default async function LocaleLayout({
               <main className="flex-1">{children}</main>
               <Footer config={footer} settings={settings} services={services} />
               <FloatingWhatsApp whatsapp={settings.whatsapp} />
+              <CompanyBannerPopup
+                phone={settings.phone}
+                whatsapp={settings.whatsapp}
+              />
             </LenisProvider>
           </ThemeProvider>
         </NextIntlClientProvider>

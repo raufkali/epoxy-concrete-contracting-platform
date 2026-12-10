@@ -1,5 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { PopupBannerSection } from "@/components/sections/PopupBannerSection";
 import { WhoWeAreSection } from "@/components/sections/WhoWeAreSection";
 import { WhatWeDoSection } from "@/components/sections/WhatWeDoSection";
 import { SelectedWorkSection } from "@/components/sections/SelectedWorkSection";
@@ -72,7 +73,17 @@ export default async function HomePage({
     <>
       {effectiveOrder
         .filter((s) => s.enabled)
-        .map((s) => sectionMap[s.id])}
+        .map((s) => (
+          <div key={s.id}>
+            {sectionMap[s.id]}
+            {s.id === "hero" && (
+              <PopupBannerSection
+                phone={settings.phone}
+                whatsapp={settings.whatsapp}
+              />
+            )}
+          </div>
+        ))}
     </>
   );
 }
