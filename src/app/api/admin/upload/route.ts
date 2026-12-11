@@ -54,7 +54,11 @@ export async function POST(req: NextRequest) {
 
     // 1. Try Cloudflare R2 first (works in serverless/production)
     const r2Key = `${folder}/${filename}`;
-    const r2Url = await putR2Buffer(r2Key, buffer, file.type);
+    const { url: r2Url, error: r2Error } = await putR2Buffer(
+      r2Key,
+      buffer,
+      file.type
+    );
     if (r2Url) {
       return NextResponse.json({
         ok: true,
@@ -80,8 +84,7 @@ export async function POST(req: NextRequest) {
       console.error("Local upload fallback failed (read-only fs):", fsErr);
       return NextResponse.json(
         {
-          error:
-            "Image upload failed: Cloudflare R2 is not reachable or credentials are invalid on this server.",
+          error: `Image upload failed (R2: ${r2Error || "unknown error"}).`,
         },
         { status: 502 }
       );
