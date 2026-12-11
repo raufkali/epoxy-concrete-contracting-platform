@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { GalleryPageClient } from "@/components/sections/GalleryPageClient";
+import { getGalleryItems } from "@/lib/data/cms";
 import { buildPageMetadata } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -27,5 +30,6 @@ export default async function GalleryPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <GalleryPageClient />;
+  const galleryItems = await getGalleryItems();
+  return <GalleryPageClient items={galleryItems} />;
 }

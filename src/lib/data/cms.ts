@@ -1,6 +1,8 @@
 import { collection, doc, getDoc, getDocs, orderBy, query } from "firebase/firestore";
 import { db } from "@/lib/firebase/client";
 import { getAdminDb } from "@/lib/firebase/admin";
+import { readCmsStore } from "./store";
+import { ALL_GALLERY_ITEMS, type GalleryPhoto } from "./gallery";
 import {
   DEFAULT_ABOUT,
   DEFAULT_CATEGORIES,
@@ -42,6 +44,11 @@ async function readSingleDoc<T>(col: string, docId: string, fallback: T): Promis
     }
 
     if (typeof window === "undefined") {
+      const store = await readCmsStore();
+      const group = (store as unknown as Record<string, Record<string, unknown>>)[col];
+      if (group && group[docId]) {
+        return { ...fallback, ...(group[docId] as Partial<T>) };
+      }
       return fallback;
     }
 
@@ -70,6 +77,11 @@ async function readCollection<T extends { id?: string; order?: number }>(
     }
 
     if (typeof window === "undefined") {
+      const store = await readCmsStore();
+      const list = (store as unknown as Record<string, unknown>)[col];
+      if (Array.isArray(list)) {
+        return [...(list as T[])].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      }
       return fallback;
     }
 
@@ -150,4 +162,25 @@ export async function getFooterConfig(): Promise<FooterConfig> {
 
 export async function getAboutContent(): Promise<AboutPageContent> {
   return readSingleDoc("pages", "about", DEFAULT_ABOUT);
+}
+
+export async function getGalleryItems(): Promise<GalleryPhoto[]> {
+  try {
+    const adminDb = getAdminDb();
+    if (adminDb) {
+      const snap = await adminDb.collection("gallery").get();
+      if (!snap.empty) {
+        return snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<GalleryPhoto, "id">) }));
+      }
+      return ALL_GALLERY_ITEMS;
+    }
+
+    if (typeof window === "undefined") {
+      const store = await readCmsStore();
+      return store.gallery?.length ? store.gallery : ALL_GALLERY_ITEMS;
+    }
+    return ALL_GALLERY_ITEMS;
+  } catch {
+    return ALL_GALLERY_ITEMS;
+  }
 }

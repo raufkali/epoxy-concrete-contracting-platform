@@ -4,19 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  LayoutDashboard,
-  Home,
-  Building2,
-  Layers,
-  FolderKanban,
-  Tags,
-  Image as ImageIcon,
   BarChart3,
-  HelpCircle,
-  Inbox,
-  Navigation,
-  Settings,
-  ShieldCheck,
+  FolderKanban,
+  Image as ImageIcon,
+  UserCog,
+  Users,
   LogOut,
   ExternalLink,
   Menu,
@@ -25,19 +17,11 @@ import {
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { href: "/admin", label: "Overview", icon: LayoutDashboard },
-  { href: "/admin/homepage", label: "Homepage", icon: Home },
-  { href: "/admin/about", label: "About Page", icon: Building2 },
-  { href: "/admin/services", label: "Services", icon: Layers },
+  { href: "/admin", label: "Statistics Dashboard", icon: BarChart3 },
   { href: "/admin/projects", label: "Projects", icon: FolderKanban },
-  { href: "/admin/categories", label: "Categories", icon: Tags },
-  { href: "/admin/media", label: "Media Library (R2)", icon: ImageIcon },
-  { href: "/admin/stats-testimonials", label: "Stats & Testimonials", icon: BarChart3 },
-  { href: "/admin/faqs", label: "FAQs", icon: HelpCircle },
-  { href: "/admin/inquiries", label: "Inquiries", icon: Inbox },
-  { href: "/admin/navigation-footer", label: "Nav & Footer", icon: Navigation },
-  { href: "/admin/branding-seo", label: "Branding & SEO", icon: Settings },
-  { href: "/admin/administrators", label: "Admins & Logs", icon: ShieldCheck },
+  { href: "/admin/gallery", label: "Gallery", icon: ImageIcon },
+  { href: "/admin/profile", label: "Profile Settings", icon: UserCog },
+  { href: "/admin/accounts", label: "Users & Accounts", icon: Users },
 ];
 
 export function AdminSidebar({

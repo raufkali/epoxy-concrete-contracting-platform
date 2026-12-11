@@ -9,12 +9,13 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   ALL_GALLERY_ITEMS,
   type GalleryCategory,
+  type GalleryPhoto,
 } from "@/lib/data/gallery";
 import type { Locale } from "@/lib/data/types";
 
 type FilterValue = "all" | GalleryCategory;
 
-export function GalleryPageClient() {
+export function GalleryPageClient({ items = ALL_GALLERY_ITEMS }: { items?: GalleryPhoto[] }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("gallery");
   const [filter, setFilter] = useState<FilterValue>("all");
@@ -25,8 +26,8 @@ export function GalleryPageClient() {
 
   const filtered =
     filter === "all"
-      ? ALL_GALLERY_ITEMS
-      : ALL_GALLERY_ITEMS.filter((item) => item.category === filter);
+      ? items
+      : items.filter((item) => item.category === filter);
 
   const closeLightbox = useCallback(() => setLightboxIdx(null), []);
 

@@ -7,13 +7,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ArchitecturalButton } from "@/components/ui/Button";
-import { ALL_GALLERY_ITEMS, CAROUSEL_GALLERY_ITEMS } from "@/lib/data/gallery";
+import { ALL_GALLERY_ITEMS, type GalleryPhoto } from "@/lib/data/gallery";
 import type { Locale } from "@/lib/data/types";
 
-export function GallerySection() {
+export function GallerySection({ items = ALL_GALLERY_ITEMS }: { items?: GalleryPhoto[] }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("gallery");
-  const showcaseItems = CAROUSEL_GALLERY_ITEMS.slice(0, 7);
+  const featured = items.filter((item) => item.featuredInCarousel);
+  const showcaseItems = (featured.length > 0 ? featured : items).slice(0, 7);
 
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const pointerStartX = useRef<number | null>(null);
@@ -157,7 +158,7 @@ export function GallerySection() {
           >
             <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
               <span className="font-tech text-[#B99A55] font-semibold">
-                {ALL_GALLERY_ITEMS.length}+
+                {items.length}+
               </span>{" "}
               {locale === "ar"
                 ? "صورة حقيقية من مواقع مشاريعنا في المملكة العربية السعودية"

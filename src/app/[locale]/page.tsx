@@ -10,6 +10,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import {
   getCompanyStats,
   getFaqs,
+  getGalleryItems,
   getHeroConfig,
   getHomepageOrder,
   getProjects,
@@ -18,7 +19,7 @@ import {
   getWhoWeAreConfig,
 } from "@/lib/data/cms";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function HomePage({
   params,
@@ -35,6 +36,7 @@ export default async function HomePage({
     stats,
     services,
     projects,
+    galleryItems,
     settings,
     faqs,
   ] = await Promise.all([
@@ -44,6 +46,7 @@ export default async function HomePage({
     getCompanyStats(),
     getServices(),
     getProjects(),
+    getGalleryItems(),
     getSiteSettings(),
     getFaqs(),
   ]);
@@ -53,7 +56,7 @@ export default async function HomePage({
     whoWeAre: <WhoWeAreSection key="whoWeAre" config={whoWeAre} stats={stats} />,
     services: <WhatWeDoSection key="services" services={services} />,
     projects: <SelectedWorkSection key="projects" projects={projects} />,
-    gallery: <GallerySection key="gallery" />,
+    gallery: <GallerySection key="gallery" items={galleryItems} />,
     contact: (
       <ContactSection key="contact" settings={settings} services={services} />
     ),

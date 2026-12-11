@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { collection, getDocs, query, where } from "firebase/firestore";
-import { db } from "@/lib/firebase/client";
-import { getAdminDb } from "@/lib/firebase/admin";
 import {
   ADMIN_COOKIE_NAME,
+  hashPassword,
   signAdminSession,
   verifyPassword,
 } from "@/lib/auth/session";
+import { readCmsStore, updateCmsStore } from "@/lib/data/store";
 
 export async function POST(req: NextRequest) {
   try {
@@ -25,9 +24,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const envEmail = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
-    const envPassword = process.env.ADMIN_PASSWORD || "";
-
+    const store = await readCmsStore();
     let authenticatedUser: {
       uid: string;
       email: string;
@@ -35,65 +32,65 @@ export async function POST(req: NextRequest) {
       role: "super_admin" | "editor";
     } | null = null;
 
-    // 1. Check primary manual admin credentials from environment variables
-    if (envEmail && envPassword && cleanEmail === envEmail && cleanPassword === envPassword) {
-      authenticatedUser = {
-        uid: "manual-super-admin",
-        email: envEmail,
-        displayName: "Studio Administrator",
-        role: "super_admin",
-      };
-    }
+    // 1. Check stored admin accounts
+    const storedAdmin = store.admins.find(
+      (a) => a.email.toLowerCase() === cleanEmail
+    );
 
-    // 2. Fallback: check isolated `monolith_administrators` collection in Firestore
-    if (!authenticatedUser) {
-      try {
-        const adminDb = getAdminDb();
-        if (adminDb) {
-          const snap = await adminDb
-            .collection("monolith_administrators")
-            .where("email", "==", cleanEmail)
-            .limit(1)
-            .get();
-          if (!snap.empty) {
-            const docData = snap.docs[0].data();
-            if (
-              docData.active !== false &&
-              docData.passwordHash &&
-              verifyPassword(cleanPassword, docData.passwordHash)
-            ) {
-              authenticatedUser = {
-                uid: snap.docs[0].id,
-                email: cleanEmail,
-                displayName: docData.displayName || cleanEmail.split("@")[0],
-                role: docData.role || "editor",
-              };
-            }
+    if (storedAdmin) {
+      if (!storedAdmin.active) {
+        return NextResponse.json(
+          { error: "This administrator account has been disabled." },
+          { status: 403 }
+        );
+      }
+      if (verifyPassword(cleanPassword, storedAdmin.passwordHash)) {
+        authenticatedUser = {
+          uid: storedAdmin.uid,
+          email: storedAdmin.email,
+          displayName: storedAdmin.displayName,
+          role: storedAdmin.role,
+        };
+      }
+    } else {
+      // 2. Fallback to env primary admin (if email was changed or not yet seeded)
+      const envEmail = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+      const envPassword = process.env.ADMIN_PASSWORD || "";
+      if (
+        envEmail &&
+        envPassword &&
+        cleanEmail === envEmail &&
+        cleanPassword === envPassword
+      ) {
+        const now = new Date().toISOString();
+        const uid = "admin-primary";
+        await updateCmsStore((cur) => {
+          if (cur.admins.some((a) => a.email.toLowerCase() === envEmail)) {
+            return cur;
           }
-        } else {
-          const q = query(
-            collection(db, "monolith_administrators"),
-            where("email", "==", cleanEmail)
-          );
-          const snap = await getDocs(q);
-          if (!snap.empty) {
-            const docData = snap.docs[0].data();
-            if (
-              docData.active !== false &&
-              docData.passwordHash &&
-              verifyPassword(cleanPassword, docData.passwordHash)
-            ) {
-              authenticatedUser = {
-                uid: snap.docs[0].id,
-                email: cleanEmail,
-                displayName: docData.displayName || cleanEmail.split("@")[0],
-                role: docData.role || "editor",
-              };
-            }
-          }
-        }
-      } catch {
-        // Ignore Firestore lookup failure if env auth didn't match
+          return {
+            ...cur,
+            admins: [
+              ...cur.admins,
+              {
+                uid,
+                email: envEmail,
+                displayName: "Studio Administrator",
+                role: "super_admin",
+                active: true,
+                passwordHash: hashPassword(envPassword),
+                createdAt: now,
+                updatedAt: now,
+              },
+            ],
+          };
+        });
+        authenticatedUser = {
+          uid,
+          email: envEmail,
+          displayName: "Studio Administrator",
+          role: "super_admin",
+        };
       }
     }
 
