@@ -65,16 +65,27 @@ export async function POST(req: NextRequest) {
     }
 
     // 2. Fallback to local public/uploads (works in local dev / writable server)
-    const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
-    await fs.mkdir(uploadDir, { recursive: true });
-    await fs.writeFile(path.join(uploadDir, filename), buffer);
+    try {
+      const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
+      await fs.mkdir(uploadDir, { recursive: true });
+      await fs.writeFile(path.join(uploadDir, filename), buffer);
 
-    return NextResponse.json({
-      ok: true,
-      url: `/uploads/${folder}/${filename}`,
-      filename,
-      storage: "local",
-    });
+      return NextResponse.json({
+        ok: true,
+        url: `/uploads/${folder}/${filename}`,
+        filename,
+        storage: "local",
+      });
+    } catch (fsErr) {
+      console.error("Local upload fallback failed (read-only fs):", fsErr);
+      return NextResponse.json(
+        {
+          error:
+            "Image upload failed: Cloudflare R2 is not reachable or credentials are invalid on this server.",
+        },
+        { status: 502 }
+      );
+    }
   } catch (err) {
     console.error("Upload error:", err);
     return NextResponse.json(

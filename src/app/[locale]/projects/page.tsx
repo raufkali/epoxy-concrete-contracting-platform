@@ -6,7 +6,7 @@ import { getProjectCategories, getProjects } from "@/lib/data/cms";
 import type { Locale } from "@/lib/data/types";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,

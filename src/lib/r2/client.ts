@@ -30,6 +30,8 @@ export function getR2Client(): S3Client {
       accessKeyId,
       secretAccessKey,
     },
+    requestChecksumCalculation: "WHEN_REQUIRED",
+    responseChecksumValidation: "WHEN_REQUIRED",
   });
 }
 
@@ -115,7 +117,8 @@ export async function putR2Json(
       { abortSignal: AbortSignal.timeout(timeoutMs) }
     );
     return true;
-  } catch {
+  } catch (err) {
+    console.error("R2 putR2Json error:", err);
     return false;
   }
 }
@@ -139,7 +142,8 @@ export async function putR2Buffer(
       { abortSignal: AbortSignal.timeout(timeoutMs) }
     );
     return getR2PublicUrl(key);
-  } catch {
+  } catch (err) {
+    console.error("R2 putR2Buffer error:", err);
     return null;
   }
 }

@@ -186,7 +186,7 @@ export default async function LocaleLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <body className="min-h-screen flex flex-col overflow-x-clip bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -195,7 +195,7 @@ export default async function LocaleLayout({
           <ThemeProvider defaultTheme={settings.defaultTheme}>
             <LenisProvider>
               <Navbar items={navigation} settings={settings} />
-              <main className="flex-1">{children}</main>
+              <main className="flex-1 w-full overflow-x-clip">{children}</main>
               <Footer config={footer} settings={settings} services={services} />
               <FloatingWhatsApp whatsapp={settings.whatsapp} />
               <CompanyBannerPopup
