@@ -1,6 +1,8 @@
 import fs from "fs/promises";
+import os from "os";
 import path from "path";
 import { hashPassword } from "@/lib/auth/session";
+import { getR2Json, hasR2Config, putR2Json } from "@/lib/r2/client";
 import {
   DEFAULT_ABOUT,
   DEFAULT_CATEGORIES,
@@ -67,7 +69,11 @@ export interface CmsStoreData {
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const STORE_PATH = path.join(DATA_DIR, "cms-store.json");
+const TMP_STORE_PATH = path.join(os.tmpdir(), "monolith-cms-store.json");
+const R2_STORE_KEY = "cms/cms-store.json";
 
+let memoryCache: CmsStoreData | null = null;
+let r2BackoffUntil = 0;
 let writeQueue: Promise<void> = Promise.resolve();
 
 function buildInitialStore(): CmsStoreData {
@@ -113,50 +119,117 @@ function buildInitialStore(): CmsStoreData {
   };
 }
 
+function mergeWithDefaults(parsed: Partial<CmsStoreData>): CmsStoreData {
+  const defaults = buildInitialStore();
+  return {
+    ...defaults,
+    ...parsed,
+    siteSettings: {
+      global: {
+        ...defaults.siteSettings.global,
+        ...(parsed.siteSettings?.global || {}),
+      },
+    },
+    sections: {
+      hero: { ...defaults.sections.hero, ...(parsed.sections?.hero || {}) },
+      whoWeAre: {
+        ...defaults.sections.whoWeAre,
+        ...(parsed.sections?.whoWeAre || {}),
+      },
+      footer: {
+        ...defaults.sections.footer,
+        ...(parsed.sections?.footer || {}),
+      },
+    },
+    pages: {
+      homepage: parsed.pages?.homepage || defaults.pages.homepage,
+      about: { ...defaults.pages.about, ...(parsed.pages?.about || {}) },
+    },
+  };
+}
+
+async function readLocalFile(): Promise<CmsStoreData | null> {
+  for (const filePath of [STORE_PATH, TMP_STORE_PATH]) {
+    try {
+      const raw = await fs.readFile(filePath, "utf8");
+      return mergeWithDefaults(JSON.parse(raw) as Partial<CmsStoreData>);
+    } catch {
+      // try next path
+    }
+  }
+  return null;
+}
+
+async function writeLocalFileSafe(data: CmsStoreData): Promise<void> {
+  const serialized = JSON.stringify(data, null, 2);
+  for (const [dir, filePath] of [
+    [DATA_DIR, STORE_PATH],
+    [os.tmpdir(), TMP_STORE_PATH],
+  ] as const) {
+    try {
+      await fs.mkdir(dir, { recursive: true });
+      const tmpPath = `${filePath}.tmp-${Date.now()}`;
+      await fs.writeFile(tmpPath, serialized, "utf8");
+      await fs.rename(tmpPath, filePath);
+      return;
+    } catch {
+      // Read-only filesystem (e.g. serverless /var/task); fall back to /tmp
+    }
+  }
+}
+
 export async function readCmsStore(): Promise<CmsStoreData> {
   await writeQueue;
-  try {
-    const raw = await fs.readFile(STORE_PATH, "utf8");
-    const parsed = JSON.parse(raw) as Partial<CmsStoreData>;
-    const defaults = buildInitialStore();
-    return {
-      ...defaults,
-      ...parsed,
-      siteSettings: {
-        global: {
-          ...defaults.siteSettings.global,
-          ...(parsed.siteSettings?.global || {}),
-        },
-      },
-      sections: {
-        hero: { ...defaults.sections.hero, ...(parsed.sections?.hero || {}) },
-        whoWeAre: {
-          ...defaults.sections.whoWeAre,
-          ...(parsed.sections?.whoWeAre || {}),
-        },
-        footer: {
-          ...defaults.sections.footer,
-          ...(parsed.sections?.footer || {}),
-        },
-      },
-      pages: {
-        homepage: parsed.pages?.homepage || defaults.pages.homepage,
-        about: { ...defaults.pages.about, ...(parsed.pages?.about || {}) },
-      },
-    };
-  } catch {
-    const initial = buildInitialStore();
-    await writeCmsStore(initial);
-    return initial;
+
+  // 1. Try Cloudflare R2 if configured and not in backoff
+  if (hasR2Config() && Date.now() > r2BackoffUntil) {
+    const r2Res = await getR2Json<Partial<CmsStoreData>>(R2_STORE_KEY);
+    if (r2Res.ok) {
+      if (r2Res.found && r2Res.data) {
+        const merged = mergeWithDefaults(r2Res.data);
+        memoryCache = merged;
+        await writeLocalFileSafe(merged);
+        return merged;
+      }
+      // First time on R2: seed from local file or defaults
+      const seed = (await readLocalFile()) || memoryCache || buildInitialStore();
+      memoryCache = seed;
+      await putR2Json(R2_STORE_KEY, seed);
+      await writeLocalFileSafe(seed);
+      return seed;
+    }
+    // R2 unreachable (e.g. offline sandbox) — back off for 60s
+    r2BackoffUntil = Date.now() + 60_000;
   }
+
+  // 2. Try local disk (data/ or /tmp)
+  const local = await readLocalFile();
+  if (local) {
+    memoryCache = local;
+    return local;
+  }
+
+  // 3. Memory cache or initial defaults
+  if (memoryCache) {
+    return memoryCache;
+  }
+
+  const initial = buildInitialStore();
+  memoryCache = initial;
+  await writeLocalFileSafe(initial);
+  return initial;
 }
 
 export async function writeCmsStore(data: CmsStoreData): Promise<void> {
   const task = writeQueue.then(async () => {
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    const tmpPath = `${STORE_PATH}.tmp-${Date.now()}`;
-    await fs.writeFile(tmpPath, JSON.stringify(data, null, 2), "utf8");
-    await fs.rename(tmpPath, STORE_PATH);
+    memoryCache = data;
+    await writeLocalFileSafe(data);
+    if (hasR2Config() && Date.now() > r2BackoffUntil) {
+      const ok = await putR2Json(R2_STORE_KEY, data);
+      if (!ok) {
+        r2BackoffUntil = Date.now() + 60_000;
+      }
+    }
   });
   writeQueue = task.catch(() => {});
   await task;

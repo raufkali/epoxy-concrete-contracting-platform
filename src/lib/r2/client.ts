@@ -1,6 +1,7 @@
 import {
   S3Client,
   PutObjectCommand,
+  GetObjectCommand,
   DeleteObjectCommand,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
@@ -12,6 +13,10 @@ const bucketName = process.env.R2_BUCKET_NAME || "construction";
 const endpoint =
   process.env.R2_ENDPOINT ||
   (accountId ? `https://${accountId}.r2.cloudflarestorage.com` : undefined);
+
+export function hasR2Config(): boolean {
+  return Boolean(accessKeyId && secretAccessKey && endpoint);
+}
 
 export function getR2Client(): S3Client {
   if (!accessKeyId || !secretAccessKey || !endpoint) {
@@ -64,4 +69,77 @@ export async function deleteR2Object(key: string): Promise<void> {
     Key: key,
   });
   await client.send(command);
+}
+
+export async function getR2Json<T>(
+  key: string,
+  timeoutMs = 3500
+): Promise<{ ok: boolean; found: boolean; data?: T }> {
+  if (!hasR2Config()) return { ok: false, found: false };
+  try {
+    const client = getR2Client();
+    const res = await client.send(
+      new GetObjectCommand({
+        Bucket: getR2BucketName(),
+        Key: key,
+      }),
+      { abortSignal: AbortSignal.timeout(timeoutMs) }
+    );
+    const text = await res.Body?.transformToString("utf8");
+    if (!text) return { ok: true, found: false };
+    return { ok: true, found: true, data: JSON.parse(text) as T };
+  } catch (err: unknown) {
+    const code = (err as { name?: string; Code?: string })?.name || (err as { Code?: string })?.Code;
+    if (code === "NoSuchKey") {
+      return { ok: true, found: false };
+    }
+    return { ok: false, found: false };
+  }
+}
+
+export async function putR2Json(
+  key: string,
+  data: unknown,
+  timeoutMs = 4500
+): Promise<boolean> {
+  if (!hasR2Config()) return false;
+  try {
+    const client = getR2Client();
+    await client.send(
+      new PutObjectCommand({
+        Bucket: getR2BucketName(),
+        Key: key,
+        Body: JSON.stringify(data, null, 2),
+        ContentType: "application/json",
+      }),
+      { abortSignal: AbortSignal.timeout(timeoutMs) }
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function putR2Buffer(
+  key: string,
+  body: Buffer,
+  contentType: string,
+  timeoutMs = 8000
+): Promise<string | null> {
+  if (!hasR2Config()) return null;
+  try {
+    const client = getR2Client();
+    await client.send(
+      new PutObjectCommand({
+        Bucket: getR2BucketName(),
+        Key: key,
+        Body: body,
+        ContentType: contentType,
+      }),
+      { abortSignal: AbortSignal.timeout(timeoutMs) }
+    );
+    return getR2PublicUrl(key);
+  } catch {
+    return null;
+  }
 }

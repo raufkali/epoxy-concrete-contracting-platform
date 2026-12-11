@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
 import { requireAdmin } from "@/lib/firebase/auth-guard";
+import { putR2Buffer } from "@/lib/r2/client";
 
 const ALLOWED_TYPES = new Set([
   "image/jpeg",
@@ -49,16 +50,30 @@ export async function POST(req: NextRequest) {
       .replace(/[^a-z0-9.\-_]/g, "-")
       .replace(/-+/g, "-");
     const filename = `${Date.now()}-${safeName}`;
+    const buffer = Buffer.from(await file.arrayBuffer());
+
+    // 1. Try Cloudflare R2 first (works in serverless/production)
+    const r2Key = `${folder}/${filename}`;
+    const r2Url = await putR2Buffer(r2Key, buffer, file.type);
+    if (r2Url) {
+      return NextResponse.json({
+        ok: true,
+        url: r2Url,
+        filename,
+        storage: "r2",
+      });
+    }
+
+    // 2. Fallback to local public/uploads (works in local dev / writable server)
     const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
     await fs.mkdir(uploadDir, { recursive: true });
-
-    const buffer = Buffer.from(await file.arrayBuffer());
     await fs.writeFile(path.join(uploadDir, filename), buffer);
 
     return NextResponse.json({
       ok: true,
       url: `/uploads/${folder}/${filename}`,
       filename,
+      storage: "local",
     });
   } catch (err) {
     console.error("Upload error:", err);
